@@ -1,0 +1,771 @@
+A Cognitive Writing Perspective for Constrained Long-Form
+Text Generation
+Kaiyang Wan1 , Honglin Mu1 , Rui Hao2 , Haoran Luo3 , Tianle Gu1 , Xiuying Chen1 * ,
+1
+
+MBZUAI, 2 University of Chinese Academy of Sciences, 3 Nanyang Technological University
+{Kaiyang.Wan, Xiuying.Chen}@mbzuai.ac.ae
+
+Abstract
+
+Minaee et al., 2024) with a fluency that often rivals human writers. Recent advances have led to
+models with expanded context windows of up to
+128K tokens (Pawar et al., 2024), theoretically enabling the generation of extensive documents (Bai
+et al., 2024). However, these models face significant challenges when tasked with generating
+constrained long-form text under complex constraints, such as following detailed instructions over
+10,000 words (Wu et al., 2024a). This limitation
+poses a crucial barrier for applications requiring
+extended (Shi et al., 2024), well-structured content,
+including creative design proposals, technical documentation, and comprehensive research reports.
+To understand the disparity between LLMs and
+human writers, we refer to Cognitive Writing Theory (Flower, 1981), which emphasizes how humans succeed in writing through a recursive activity that dynamically integrates multiple cognitive
+processes. As shown in the top part of Figure 1,
+these processes include planning, where writers
+establish high-level goals and develop structural
+outlines; translating, where writers transform abstract ideas into coherent text; and reviewing, where
+writers continuously evaluate and refine their generated content. Crucially, writers control these components through continuous monitoring, allowing
+them to assess and adjust text to better align with
+evolving objectives throughout the writing process.
+Current LLMs excel at generating fluent text,
+effectively performing the translating function of
+converting internal token vectors into textual content. However, they fundamentally conflict with
+key cognitive principles in three ways, as shown
+in the bottom part of Figure 1: 1) They treat longform text generation merely as an end-to-end task,
+overlooking the crucial hierarchical planning process that should guide content generation; 2) Their
+autoregressive architecture renders generated tokens as immutable context, preventing the reviewing and restructuring capabilities essential to hu-
+
+arXiv:2502.12568v3 [cs.CL] 26 May 2025
+
+Like humans, Large Language Models (LLMs)
+struggle to generate high-quality long-form text
+that adheres to strict requirements in a single
+pass. This challenge is unsurprising, as successful human writing, according to the Cognitive
+Writing Theory, is a complex cognitive process involving iterative planning, translating,
+reviewing, and monitoring. Motivated by these
+cognitive principles, we aim to equip LLMs
+with human-like cognitive writing capabilities
+through CogWriter, a novel training-free framework that transforms LLM constrained longform text generation into a systematic cognitive
+writing paradigm. Our framework consists of
+two key modules: (1) a Planning Agent that
+performs hierarchical planning to decompose
+the task, and (2) multiple Generation Agents
+that execute these plans in parallel. The system
+maintains quality via continuous monitoring
+and reviewing mechanisms, which evaluate outputs against specified requirements and trigger
+necessary revisions. CogWriter demonstrates
+exceptional performance on LongGenBench,
+a benchmark for complex constrained longform text generation. Even when using Qwen2.5-14B as its backbone, CogWriter surpasses
+GPT-4o by 22% in complex instruction completion accuracy while reliably generating texts exceeding 10,000 words. We hope this cognitive
+science-inspired approach provides a paradigm
+for LLM writing advancements: CogWriter.
+
+1
+
+Introduction
+
+LLMs like ChatGPT (Achiam et al., 2023) have
+begun to mirror human-like capabilities across diverse natural language processing tasks (Xi et al.,
+2023; Luo et al., 2024). From crafting concise
+summaries (Chen et al., 2025b, 2024a) to composing structured reports (Schmidgall et al., 2025;
+Wang et al., 2024d), these models can generate coherent text in a single pass (Rasheed et al., 2025;
+* Corresponding author.
+
+1
+
+Human Cognitive Writing Processes
+PLANNING
+Goal Setting,
+Organizing,
+Generating, ...
+
+Task Environment
+
+Context Context
+Produced So Far
+Produced So Far
+
+Intension
+FromFrom
+Intension
+To Text
+To Text
+
+Evaluating,
+Evaluating,
+Revising,...
+...
+Revising,
+
+The Writer's
+Long-term Memory
+
+MONITOR
+
+The Rhetorical Problem
+Topic, Constraints, ...
+
+REVIEWING
+TRANSLATING
+
+Single LLM Text Generation Paradigm
+Single-pass generation after prompt
+lacking hierarchical PLANNING
+
+Prompt
+
+Autoregressive decoding
+lacking REVIEWING
+
+"Renewable energy has ..."
+
+Knowledge of Topic,
+Audience,
+Writing Plans, ...
+
+Next Word
+
+Immutable Translated
+Generated Content
+
+Close-loop TRANSLATING lacking MONITOR
+
+Figure 1: Comparison of human cognitive writing processes and single LLM text generation paradigm.
+
+man writing; and 3) Unlike human writers who
+actively monitor their progress against both local
+and global objectives, LLMs lack explicit evaluation mechanisms, leading to potential divergence
+from intended goals in extended generations.
+To address the limitations of single-pass generation, we introduce CogWriter, a novel training-free
+framework that aligns LLM-based text generation
+with cognitive writing paradigm. At its core, CogWriter employs a Planning Agent that decomposes
+complex requirements into manageable subtasks,
+providing explicit guidance for content generation.
+Based on sub-plans and the initial goal, multiple
+Generation Agents work in parallel to produce text
+segments, enabling both efficient generation and
+quality control that ensures consistent alignment
+with requirements. Crucially, both the planning and
+generation processes support iterative reviewing
+through feedback from external monitoring functions and LLM-based evaluation, thus enabling dynamic plan adjustment and content revision.
+We evaluate CogWriter on LongGenBench16K (Wu et al., 2024a), a benchmark designed
+to test a language model’s ability to generate
+instruction-aligned content about 16K tokens. Empirical results demonstrate that our paradigm is
+effective for both closed-source and open-source
+LLMs of various sizes. Specifically, even when
+using Qwen-2.5-14B as its backbone, CogWriter
+achieves a 22% higher instruction completion accuracy rate compared to GPT-4o, while reliably generating texts exceeding 10,000 words. These results
+demonstrate the effectiveness of cognitive scienceinspired approaches in advancing LLM writing
+capabilities, particularly for complex constrained
+long-form text generation. We hope CogWriter’s
+systematic cognitive writing paradigm will inspire
+future research in LLM writing advancement.
+
+Our contributions can be summarized as follows:
+• We provide a cognitive science perspective on
+the shortcomings of single-pass LLM generation, highlighting how it diverges from established successful human writing processes.
+• We propose CogWriter, a cognitive writing
+framework that equips LLMs with human
+writing strategies using multiple LLM-based
+agents with external monitoring functions.
+• We demonstrate that CogWriter remarkably
+enhances LLMs’ ability to produce long-form,
+instruction-compliant texts without requiring
+additional training or reinforcement learning.
+
+2
+
+A Cognitive Writing Perspective
+
+The challenge of constrained long-form text generation extends far beyond simply producing more
+words. Just as a novelist crafts an intricate narrative or an architect designs a towering structure, long text generation requires the coordination
+of multiple cognitive processes working together.
+Through the lens of cognitive writing theory, three
+fundamental processes emerge: hierarchical planning, continuous monitoring, and dynamic reviewing (Flower, 1981), as illustrated in Figure 1.
+Hierarchical Planning Long-form writing requires a delicate cognitive balance between maintaining local coherence and global structure. Human writers cope with this constraint, as working
+memory cannot simultaneously retain every detail
+of a complex narrative (Kellogg, 2013). Skilled
+writers manage this limitation through hierarchical decomposition, systematically structuring the
+writing process into multiple levels (e.g., chapters,
+sections, and paragraphs). This approach enables
+2
+
+3
+
+them to alternate between top-down thematic planning and bottom-up content development, ensuring
+alignment with high-level objectives while refining
+details (Hayes and Flower, 2016).
+LLMs encounter a similar limitation: they generate text in a linear, autoregressive manner without
+an independent planning module to iteratively refine outlines or adapt strategies in real time (Xie
+et al., 2023). Consequently, their direct prompt-totext generation process often struggles with complex, multi-threaded narratives. Without structured
+guidance, LLMs are prone to losing coherence over
+long spans, as their finite computational capacity
+quickly becomes overwhelmed (Hu et al., 2024).
+
+Problem Formulation
+
+Based on the analysis in Section 2, successfully
+generating long-form text requires addressing key
+deficiencies in current LLMs. We propose a new
+paradigm that equips LLMs with essential abilities
+to handle long, complex, and instruction-driven text
+generation. To achieve this, we formally define the
+constrained long-form text generation task, specifying the types of instructions and requirements
+the model must meet.
+Following Wu et al. (2024a), we formally define constrained long-form generation as the task
+of generating a sequence of interrelated text segments D = {D1 , D2 , . . . , Dn }, where each Di
+represents a coherent unit of text that must satisfy
+certain constraints. Each segment Di must achieve
+a target L words and adhere to a set of instructions
+T . The instructions T guide the generation process and are classified into three types: 1. Single
+Instruction (SI): This instruction specifies content
+that must appear at exact, predefined positions. It
+is denoted as TS = {Ts1 , Ts2 , . . .}, where each
+Tsi indicates specific content that must be placed
+in a precise position within the generated descriptions. 2. Range Instruction (RI): This instruction
+specifies the content that must be included in each
+description within a designated range. It is represented as TR = {Ti , Ti+1 , . . . , Ti+j }, ensuring
+that the specified content is sequentially assigned
+within the range [i, i + j]. 3. Periodic Instruction
+(PI): This instruction mandates the periodic repetition of specific content at regular intervals. It is
+defined as TP = {Tn , T2n , . . . , Tm·n }, where n is
+the interval length and m specifies the number of
+repetitions. These instructions are unified into a
+comprehensive Check Set: T = {TS , TR , TP }.
+The versatility of this framework extends to various practical applications. For example, in architectural planning for a 100-floor building, Single
+Instructions determine specific facilities like a medical center on the 20th floor, Range Instructions
+define functional zones like corporate offices spanning floors 5-12, and Periodic Instructions maintain
+consistent amenities such as security checkpoints
+on every fifth floor. Each floor description must
+meet a target length of 200 words.
+
+Continuous Monitoring Effective planning in
+writing requires continuous oversight. Human writers naturally monitor their work, acting like their
+own editors. They pay attention to both small details—such as word choice and sentence flow—and
+the larger structure, ensuring the text maintains a
+clear theme and purpose (Kellogg, 2013).
+In contrast, current mainstream LLMs generate
+text in a linear, close-loop manner, without the
+ability to review or refine their output. They lack
+a built-in system to check their progress against
+the intended goals, making it difficult to spot and
+correct issues during generation. Without external monitoring, LLMs struggle to detect when the
+content drifts off-topic, when the style becomes
+inconsistent, or when repetition occurs—problems
+that are especially common in extended long-form
+writing (Wang et al., 2024c; Ping et al., 2025).
+Dynamic Reviewing While monitoring continuously tracks the writing process by detecting small
+errors, inconsistencies, or deviations, reviewing
+takes this feedback and applies it to make necessary adjustments, such as reorganizing content or
+improving logical flow. Human writers naturally
+engage in this iterative reviewing process, refining
+their work by revisiting earlier content and making
+adjustments (Bereiter and Scardamalia, 2013).
+However, LLMs lack this ability due to their leftto-right, single-pass generation (Yao et al., 2023;
+Wu et al., 2024b). Without the ability to revisit or
+reorganize previous content, LLMs struggle with
+global revisions, such as restructuring sections or
+ensuring consistency across distant parts of the
+text (Bae and Kim, 2024; Cheng et al., 2024a,b).
+This absence of dynamic reviewing often results in
+long-form outputs with accumulated errors, inconsistencies, or redundant content.
+
+4
+
+Methodology
+
+Drawing upon our analysis of cognitive writing processes and the identified limitations of single-pass
+generation approaches, in this section, we propose
+3
+
+Constrained Long-form Text Generation Task
+
+Main prompt
+Construct a skyscraper with 100 floors
+each entry contains 150 words ...
+
+Single Instrctions
+
+Range Instrction
+
+Periodic Instrction
+
+Designate Floor 51 for gym use ...
+
+Designate Floor 65-69 for hotel use ...
+
+Designate a studio every 5 floors ...
+
+Structured PLAN
+"plan":
+{
+
+...
+
+}
+
+Format
+Revise
+
+Format
+Revise
+
+Residual Informing
+
+Global Plan REVIEWING
+
+...
+
+Feedback
+
+GenerationAgent
+
+Length
+Monitor
+Feedback
+
+GenerationAgent
+
+"floor_id": "Floor 51",
+"purpose": "Gym use"
+
+Refined Plans
+
+... GenerationAgent
+
+Parallel Generation
+
+...
+
+Local Plan REVIEWING
+Residual Informing
+Instruction-following Text Segments
+
+Parallel Reviewing
+
+Length REVIEWING
+
+...
+
+Generation
+Agents
+
+MONITOR FUNCTIONS
+
+Format
+Revise
+
+Planning Agent
+
+PLANNING
+
+Final Text
+
+Figure 2: Overview of the CogWriter Framework. The framework consists of two key modules: the Planning
+Agent and the Generation Agents. The Planning Agent generates and refines an initial plan, guiding the structure
+and flow of the document. The Generation Agents collaborate to generate, revise, and finalize document segments,
+ensuring consistency in content and narrative coherence across the entire document.
+
+CogWriter, a training-free framework that equips
+LLM with cognitive writing capabilities and enables LLMs to tackle complex constrained longform generation with human-like strategic thinking.
+
+task requirements and generates a structured initial
+plan Pinitial under strict format constraints:
+
+4.1
+
+where pplan is the task-specific prompt incorporating instruction descriptions T . The target plan
+is hierarchical, comprising unit plans: Pinitial =
+{Pinitial1 , ..., Pinitialn }.
+After generating the initial plan, the monitoring
+mechanism supervises the process and relays signals to the reviewing mechanism for evaluation and
+validation. The reviewing mechanism evaluates the
+plan through two key checks: First, it verifies if
+the generated content satisfies the task-specific constraints T . Second, it checks the plan’s structure
+for any syntax errors and applies necessary corrections. If any issues are detected, a revision process
+is triggered to refine the plan:
+
+Pinitial ← GenerateInitialPlan(pplan ),
+
+Framework Overview
+
+As shown in Figure 2, CogWriter is designed to
+bridge the gap between current LLMs and humanlike writing processes by integrating planning, monitoring, and reviewing mechanisms into the generation workflow. At its core, CogWriter employs
+a specialized Planning Agent that hierarchically
+decomposes the task and create structured plans,
+breaking down complex writing tasks into manageable components while maintaining their intricate relationships. Generation Agents execute
+these plans while monitoring mechanisms continuously evaluate the output to detect deviations in
+content, structure, or requirements. When issues
+are identified by monitor or LLM, a review process
+is triggered to revise and refine the output, ensuring
+overall coherence and adherence to instructions.
+4.2
+
+Prevised ← PlanRevise(previse , Pinitial ),
+
+(1)
+
+P ← FormatRevise(Prevised ),
+
+(2)
+
+where prevised includes the revision prompt for the
+task instructions T . This iterative refinement ensures that the final plan is not only of high quality
+but also optimally structured to guide robust and
+effective content generation.
+
+Planning Agent
+
+The Planning Agent serves as the strategic brain of
+the system. Similar to how an experienced writer
+begins with a detailed outline, this agent analyzes
+4
+
+Algorithm 1 CogWriter Algorithm
+
+where plength is the prompt used to adjust the content length to L by expanding or compressing the
+generated text while preserving key details, semantic integrity, and overall coherence.
+By following this process, each segment Di
+seamlessly integrates with the overall narrative
+structure, ensuring both local coherence and global
+thematic consistency.
+
+Require: Prompts p∗ including task instruction T
+Ensure: Final text D = {D1 , . . . , Dn }
+1: function P LANNING AGENT(p∗ )
+2:
+Pinitial ← GenerateInitialPlan(pplan )
+3:
+Prevised ← PlanRevise(previse , Pinitial )
+4:
+P ← FormatRevise(Prevised )
+5:
+return P
+6: end function
+7: function G ENERATIONAGENTS(p∗ , P)
+8:
+Initialize empty document collection D
+9:
+for each Pi in P do
+10:
+Pi′ ← PlanAdjust(padjusti , Pi )
+11:
+Dinitiali ← Generate(pwrite , Pi′ )
+12:
+Di ← LengthRevise(plength , Dinitiali )
+13:
+end for
+14:
+D ← D ∪ Di
+15:
+return D
+16: end function
+4.3
+
+Once the global plan P = {P1 , ..., Pn } is finalized
+by the Planning Agent, multiple Generation Agents
+take over, each responsible for generating content
+for a specific description task Di . The process begins with validating and refining the local plan Pi ,
+through monitoring and reviewing similar to the
+Planning Agent to ensure it aligns with the instruction requirements T . Concretely, if discrepancies
+are detected, adjustments are applied to update the
+plan, as shown in the following equation:
+
+Experimental Setup
+
+Evaluation Metrics We evaluate model performance using three key metrics from LongGenBench. Main Task Completion Rate (Comp. Rate)
+assesses whether all designated subtasks are completed in sequence (e.g., generating entries for every week in a diary without omissions). Instruction
+Following Accuracy measures adherence to single
+(Acc. Once), range (Acc. Range), and periodic
+(Acc. Periodic) instructions, with their average
+reported as Avg. Acc. We utilize the official evaluation scripts to ensure consistency with reported
+benchmarks. Additionally, we track Word Count,
+ensuring a minimum average threshold of 12,700
+words to meet the combined task requirements.
+
+(4)
+
+where pwrite is the prompt to generate content following the guidance of the plan Pi′ . Based on our
+preliminary study, this process generally produces
+content that meets most instruction criteria. However, length constraints may still require further
+refinement due to the limitations of most current
+LLMs in controlling output length precisely. To
+address this, a revision function adjusts the content
+to meet the specified length L:
+Di ← LengthRevise(plength , Dinitiali ),
+
+5.1
+
+(3)
+
+where padjusti encompasses the specialized prompt
+designed for reviewing each local plan Pi against
+the residual informing from T .
+Upon validation of Pi′ , the agent generates content by executing the plan:
+Dinitiali ← Generate(pwrite , Pi′ ),
+
+Experiments
+
+Dataset We evaluated CogWriter using LongGenBench-16K (Wu et al., 2024a), a benchmark
+specifically designed for assessing a model’s complex constrained long-form text generation capabilities. The dataset features four scenarios, each
+requiring approximately 16,000 tokens: (1) Diary
+Writing and (2) Menu Design assess temporal consistency by requiring coherent content organization across weeks of a year, while (3) Skyscraper
+Design and (4) Urban Planning evaluate spatial
+reasoning through detailed facility arrangements
+across floors or city blocks. The benchmark includes 400 test instances, with 100 instances per
+scenario. Each scenario involves three instruction
+types (defined in Section 3): single instructions,
+range instructions, and periodic instructions. For
+temporal tasks, Diary Writing and Menu Design require at least 200 words per weekly entry, totaling
+10,400 words (52 weeks × 200 words). For spatial tasks, Skyscraper Design and Urban Planning
+mandate 15,000 words (100 units × 150 words).
+
+Generation Agents
+
+Pi′ ← PlanAdjust(padjusti , Pi ),
+
+5
+
+Experimental Setup We evaluate our approach
+across three categories of models and methods.
+First, we establish baseline performance using several single-pass generation models from the official
+
+(5)
+5
+
+Comp. Rate
+
+Acc. Once
+
+Acc. Range
+
+Acc. Periodic
+
+Avg. Acc.
+
+Words (Req. ≥12700)
+
+0.46
+0.94
+0.79
+0.83
+0.94
+
+0.36
+0.36
+0.50
+0.42
+0.42
+
+0.56
+0.49
+0.51
+0.45
+0.44
+
+0.17
+0.17
+0.18
+0.24
+0.14
+
+0.36
+0.34
+0.39
+0.37
+0.33
+
+11036
+8804
+8055
+8113
+8013
+
+GPT-4o-mini
++ SELF-REFINE
++ CoT
++ CogWriter (Ours)
+
+0.97
+0.84
+0.93
+1.00 (↑0.03)
+
+0.54
+0.57
+0.59
+0.74 (↑0.20)
+
+0.48
+0.32
+0.48
+0.61 (↑0.13)
+
+0.16
+0.20
+0.18
+0.31 (↑0.15)
+
+0.39
+0.36
+0.42
+0.55 (↑0.16)
+
+8940
+8154
+10137
+12484 (↑3544)
+
+Qwen-2.5-14B-Instruct
++ SELF-REFINE
++ CoT
++ CogWriter (Ours)
+
+0.29
+0.17
+0.30
+0.79 (↑0.51)
+
+0.53
+0.45
+0.46
+0.70 (↑0.17)
+
+0.54
+0.63
+0.20
+0.65 (↑0.11)
+
+0.24
+0.21
+0.16
+0.47 (↑0.23)
+
+0.44
+0.43
+0.27
+0.61 (↑0.17)
+
+1817
+1122
+1619
+10091 (↑8274)
+
+Llama-3.3-70B-Instruct
++ SELF-REFINE
++ CoT
++ CogWriter (Ours)
+
+0.99
+0.93
+1.00
+1.00 (↑0.01)
+
+0.59
+0.59
+0.62
+0.76 (↑0.17)
+
+0.63
+0.64
+0.62
+0.79 (↑0.16)
+
+0.21
+0.28
+0.21
+0.55 (↑0.34)
+
+0.48
+0.50
+0.48
+0.70 (↑0.22)
+
+9431
+8491
+9302
+12051 (↑2620)
+
+GPT-4o
++ SELF-REFINE
++ CoT
++ CogWriter (Ours)
+
+0.63
+0.66
+0.40
+0.91 (↑0.29)
+
+0.63
+0.67
+0.58
+0.80 (↑0.17)
+
+0.60
+0.62
+0.63
+0.76 (↑0.16)
+
+0.17
+0.33
+0.32
+0.67 (↑0.50)
+
+0.47
+0.54
+0.51
+0.74 (↑0.27)
+
+9055
+4641
+4482
+11618 (↑2563)
+
+Model
+LongWriter-Llama3.1-8B
+Llama-3.1-8B-Instruct
+Llama-3.1-70B-Instruct
+Mixtral-8x7B-Instruct-v0.1
+Qwen-2-72B-Instruct
+
+Table 1: Model Performance Comparison and the Improvement Brought by CogWriter (values in parentheses
+indicate the improvement relative to the base model).
+
+LongGenBench repository, including LongWriterLlama3.1-8B (Bai et al., 2024), Llama-3.1-8BInstruct, Mixtral-8x7B-Instruct-v0.1 (Jiang et al.,
+2023), Llama-3.1-70B (Grattafiori and et al, 2024),
+Qwen-2-72B-Instruct (Qwen et al., 2025), as well
+as GPT-4o and GPT-4o-mini. Second, we compare against two prominent enhancement methods: SELF-REFINE (Madaan et al., 2023) and
+Chain-of-Thought (CoT) prompting (Wei et al.,
+2022). These methods are applied to four representative foundation models to ensure comprehensive evaluation across different model capabilities
+and architectures. Finally, to demonstrate the effectiveness of our CogWriter paradigm, we apply
+it to the same four foundation models: GPT-4omini-2024-07-18, GPT-4o-2024-08-06, Qwen-2.514B (Team, 2024), and Llama-3.3-70B (Touvron
+et al., 2024). This selection encompasses closedsource and open-source models with varying parameter scales, enabling us to evaluate CogWriter’s
+generalizability. For fair comparison, we implement SELF-REFINE and CoT baselines on these
+same models alongside our proposed framework.
+
+acceleration while maintaining the default temperature and sampling parameters as specified in the
+official Hugging Face implementations. These experiments were conducted on 4 NVIDIA A100SXM4-80GB GPUs running CUDA 12.8. For
+closed-source models (GPT-4o and GPT-4o-mini),
+we utilized their respective official API.
+5.2
+
+Main Results
+
+Table 1 highlights the main performance outcomes
+of our experiments. Firstly, our results reveal
+that LongWriter-Llama3.1-8B, despite being specifically designed and trained from Llama-3.1-8BInstruct for long-form generation, struggles considerably, achieving only a 0.46 completion rate.
+Similarly, even advanced models with substantial
+parameter counts, such as Llama-3.1-70B-Instruct
+and Qwen-2-72B-Instruct, fail to reach the target
+length of 12,700 tokens in their generated outputs. Secondly, alternative enhancement methods also exhibit limited effectiveness. Chain-ofThought prompting results in a modest improvement in instruction-following accuracy (from 0.39
+to 0.42 using GPT-4o-mini), while SELF-REFINE
+achieves reasonable completion rates. However,
+both approaches fall short in meeting length requirements and maintaining instruction adherence.
+In contrast, CogWriter demonstrates remarkable improvements across all evaluation metrics.
+
+Implementation Details We deployed our experiments across local computational resources
+and cloud-based APIs. For open-source models
+(Qwen-2.5-14B and Llama-3.3-70B), we leveraged
+vLLM (Kwon et al., 2023) for its efficient inference
+6
+
+

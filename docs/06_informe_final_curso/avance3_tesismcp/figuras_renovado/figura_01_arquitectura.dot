@@ -1,0 +1,6 @@
+digraph G { graph [bgcolor="white", color="black", fontname="Arial", fontsize=11, labelloc="t", splines=ortho, nodesep=.35, ranksep=.55]; node [shape=box, style="rounded", color="black", fillcolor="white", fontname="Arial", fontsize=10, margin=".12,.08"]; edge [color="black", fontname="Arial", fontsize=8, arrowsize=.7]; label="Arquitectura de TesisMCP — corte local"; rankdir=LR;
+subgraph cluster_people {label="Participantes"; Tesista; Asesor; Invitado [label="Apoyo invitado (alcance limitado)"];}
+subgraph cluster_ui {label="Aplicación"; Web [label="Frontend web\nReact + TypeScript"]; API [label="Backend\nDjango + API REST"]; Domain [label="Servicios de dominio\npermisos · validación · versionado"]; DB [shape=cylinder,label="PostgreSQL\n+ pgvector"]; Files [shape=cylinder,label="Almacenamiento de documentos"] ;}
+subgraph cluster_ai {label="Agente del usuario"; Agent [label="Runtime / CLI conectado"]; Adapter [label="Adaptadores BYOA locales"]; MCP [label="Servidor MCP\nherramientas autorizadas"];}
+Tesista->Web; Asesor->Web; Invitado->Web; Web->API [label="HTTPS / sesión + CSRF"]; API->Domain; Domain->DB; Domain->Files; Adapter->Agent [dir=both]; Adapter->MCP [dir=both]; MCP->Domain [label="identidad y permisos"];
+API->Adapter [label="trabajo / resultado"]; }

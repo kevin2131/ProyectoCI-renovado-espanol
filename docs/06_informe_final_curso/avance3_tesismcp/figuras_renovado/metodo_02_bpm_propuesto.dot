@@ -1,0 +1,11 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=LR; compound=true; labelloc=t; label="BPM: referencia hipotética y proceso propuesto"; subgraph cluster_actual { label="Referencia del proceso actual — confirmar con usuarios"; style=rounded; color=black; node [shape=box]; a1 [label="Tesista reúne
+archivos y fuentes"]; a2 [label="Prepara y envía
+una versión"]; a3 [label="Asesor revisa
+y devuelve observaciones"]; a4 [label="Tesista corrige
+y reenvía"]; a1->a2->a3->a4->a2; } subgraph cluster_objetivo { label="Proceso propuesto con TesisMCP"; style=rounded; color=black; node [shape=box]; b1 [label="Configurar proyecto
+y elegir tarea disponible"]; b2 [label="Consultar fuentes
+y redactar borrador"]; b3 [label="Guardar versión
+con procedencia"]; b4 [label="Asesor comenta
+o decide"]; b5 [label="Tesista atiende
+y vuelve a enviar"]; b6 [label="Cierre revisado
+y trazable"]; b1->b2->b3->b4->b5->b3; b4->b6 [label="aprueba"]; } }

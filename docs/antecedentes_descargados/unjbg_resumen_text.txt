@@ -1,0 +1,123 @@
+RESUMEN
+En esta tesis se busca determinar cuál es el efecto del uso del
+sistema web para seguimiento y control de proyectos de tesis,
+denominado dotProject, en la Escuela Académica Profesional de
+Ingeniería en Informática y Sistemas.
+Los indicadores a evaluar fueron: tiempo de asesoría, cronograma
+de proyectos y avances semanales. Para la extracción de datos se
+aplicaron encuestas a tesistas y docentes de la E.A.P. de Ingeniería en
+Informática y Sistemas durante el año académico 2014
+Por lo tanto, se realizó un comparativo sobre cómo se encontraba el
+proceso de seguimiento de proyectos de tesis en la E.A.P. de Ingeniería
+en Informática y Sistemas y como se encontró luego de hacer uso de un
+sistema de seguimiento de proyectos, obteniendo que el proceso de
+seguimiento de tesis se optimiza de manera que es más efectivo con el
+uso de este sistema.
+PALABRAS CLAVE: Sistemas de Información, Tecnología de Información
+y Telecomunicaciones, seguimiento de proyectos.
+
+ABSTRACT
+This thesis aims to determine the effect of using the web system for
+tracking and control of thesis projects, named dotProject, applied in the
+Escuela Académica Profesional de Ingeniería en Informática y Sistemas.
+The indicators evaluated were: Adviser time, project schedule and
+weekly progress. For the obatining of data, surveys were applied to tesists
+and teachers of the E.A.P. de Ingeniería en Informática y Sistemas during
+the academic year 2014
+Besides, a comparison was made on how the process of monitoring
+thesis projects in the E.A.P. de Ingeniería en Informática y Sistemas and
+as it was found after to make use of the project tracking system, obtaining
+that the process of thesis tracking is optimized in a way that is more
+effective with the use of this system.
+KEYWORDS:
+
+Information
+
+Systems,
+
+Telecommunications, project monitoring.
+
+Information
+
+Technology
+
+and
+
+INTRODUCCIÓN
+
+La presente tesis, tiene por objetivo determinar el efecto del uso del
+Sistema Web, DotProject.
+Actualmente, el seguimiento de control y seguimiento de proyectos
+de tesis en la E.A.P. de Ingeniería en Informática y Sistemas se realiza de
+manera presencial y no se algún mecanismo que regule la cantidad de
+horas o tiempo semanal que el docente brinda para cada sesión de
+asesoría. Es habitual que los tiempos de los docentes y tesistas no
+coincidan por lo que no se lleva una correcta asesoría, y el tesista puede
+llegar a perder semanas para aclarar alguna duda. Los docentes al tener
+asignados no solo uno si no varios tesistas a la vez pueden llegar a
+confundir los temas de cada asesorado, además de no recordar que
+puntos se debían corregir en cada proyecto o volverlos a corregir varias
+veces.
+Es por ello, que tras un arduo análisis del proceso, la solución
+planteada permitirá la buena interacción entre los asesores y los tesistas
+de una manera organizada, a la hora de consultar el estado de cada
+proyecto y el avance alcanzado.
+
+Con esta investigación daremos a conocer paso a paso la solución
+que le podemos dar al proceso de control y seguimiento de proyectos de
+tesis, obteniendo así, los resultados al final de la investigación.
+El presente trabajo de investigación se divide cinco capítulos:
+En el capítulo I estructura el planteamiento de la investigación,
+incluye los tópicos: descripción del problema, formulación del problema,
+justificación, alcances y limitaciones, objetivos, hipótesis y variables.
+En el capítulo II se presenta el sustento o marco teórico de la
+investigación, en donde se realiza un análisis y recopilación de
+información bibliográfica, en la cual se detallan las bases teóricas que
+serán necesarias para el desarrollo del proyecto.
+En el capítulo III se presenta el desarrollo de la aplicación propuesta,
+los instrumentos y finalmente el procedimiento para obtención de los
+datos.
+En el capítulo IV muestra los resultados obtenidos, a través del
+análisis descriptivo estadístico y análisis inferencial para la contratación
+de las hipótesis.
+En el capítulo V se presenta la discusión de resultados y por último
+se presentan las conclusiones y las recomendaciones.
+2
+
+CAPÍTULO
+CAPÍTULO
+I. I
+PLANTEAMIENTO DEL PROBLEMA
+
+1.1.Descripción del problema
+1.1.1. Antecedentes del problema
+Para
+
+apoyar
+
+la
+
+actual
+
+investigación
+
+se
+
+estudiaron
+
+otras
+
+publicaciones, entre ellos se pueden destacar:
+Cardenas, B. (2010), en su trabajo “Propuesta para optimizar el
+sistema de seguimiento y evaluación técnica para proyectos de ingeniería
+de la Universidad Nacional de Colombia”, dice:
+El objetivo de esta investigación fue diseñar una metodología de
+seguimiento y evaluación técnica de los proyectos de investigación
+científica y de innovación tecnológica de la Facultad de Ingeniería de
+la Universidad Nacional, con el propósito de fortalecer la gestión y la
+financiación de proyectos de investigación e innovación.
+Con este estudio se estableció una metodología de seguimiento y
+evaluación técnica basada en los resultados de los proyectos, se
+definieron indicadores de producción, micro, meso y macro. A su
+
+

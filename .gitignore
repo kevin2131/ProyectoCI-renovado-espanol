@@ -1,0 +1,41 @@
+.venv/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+__pycache__/
+*.pyc
+node_modules/
+/TesisMCP/.wrangler/
+.env
+.env.*
+!.env.example
+var/
+/.codex-worktrees/
+
+# Graphify (grafo local regenerable)
+graphify-out/
+
+# Registros internos de ejecución de agentes; las skills permanecen compartibles
+/.agents/teamwork/
+
+# Bases de datos y logs locales
+*.sqlite3
+*.db
+*.log
+
+# Archivos generados por herramientas y sistemas
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+Thumbs.db
+
+# Compilación frontend regenerable con pnpm run build
+dist/
+playwright-report/
+test-results/
+
+# Los antecedentes y sus extractos auditados forman parte de esta copia compartible.
+
+.vercel
+.env*

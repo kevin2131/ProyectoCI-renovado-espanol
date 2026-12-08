@@ -1,0 +1,17 @@
+.venv
+.git
+var
+docs
+graphify-out
+TesisMCP
+TesisMCP_Frontend
+node_modules
+dist
+.pytest_cache
+playwright-report
+test-results
+__pycache__
+backend/staticfiles
+*.pyc
+*.pdf
+*.docx

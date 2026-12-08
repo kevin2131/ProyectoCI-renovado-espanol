@@ -1,0 +1,18 @@
+flowchart TD
+  T[Tesista inicia sesión] --> P[Selecciona o crea proyecto]
+  P --> C[Configura recorrido y tareas activas]
+  C --> F[Incorpora documentos y fuentes]
+  F --> E[Consulta pasajes y prepara contenido]
+  E --> D[Guarda revisión del capítulo]
+  D --> S[Envía snapshot a revisión]
+  S --> A{Asesor revisa}
+  A -->|Solicita cambios| O[Registra observaciones]
+  O --> E
+  A -->|Aprueba| AP[Registra decisión sobre snapshot]
+  E --> IA{¿Solicita asistencia de agente?}
+  IA -->|Sí| PR[Recibe propuesta trazable]
+  PR --> H{Decisión humana}
+  H -->|Aceptar| E
+  H -->|Rechazar| E
+  IA -->|No| D
+  AP --> X[Exporta versión correspondiente]

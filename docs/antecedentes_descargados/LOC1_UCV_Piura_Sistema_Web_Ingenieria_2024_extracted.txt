@@ -1,0 +1,230 @@
+FACULTAD DE INGENIERÍA Y ARQUITECTURA
+ESCUELA PROFESIONAL DE INGENIERÍA DE
+SISTEMAS
+Aplicativo móvil con reconocimiento facial para el control de
+asistencia laboral en la empresa Soluciones Múltiples Perú EIRL,
+Piura 2024
+TESIS PARA OBTENER EL TÍTULO PROFESIONAL DE:
+Ingeniero de Sistemas
+AUTORES:
+Estrada Mendoza, Kenlly Alexis (orcid.org/0009-0007-4597-8757)
+Navarro Vilela, Juan Carlos (orcid.org/0009-0003-1987-7830)
+
+ASESOR:
+Mg. Pacheco Pumaleque, Alex Abelardo (orcid.org/0000-0001-9721-0730)
+
+LÍNEA DE INVESTIGACIÓN:
+Sistemas de Información y Comunicaciones
+
+LÍNEA DE RESPONSABILIDAD SOCIAL UNIVERSITARIA:
+Desarrollo económico, empleo y emprendimiento
+
+PIURA – PERÚ
+2024
+
+FACULTAD DE INGENIERÍA Y ARQUITECTURA
+ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS
+
+Declaratoria de Autenticidad del Asesor
+Yo, PACHECO PUMALEQUE ALEX ABELARDO, docente de la FACULTAD DE
+INGENIERÍA Y ARQUITECTURA de la escuela profesional de INGENIERÍA DE
+SISTEMAS de la UNIVERSIDAD CÉSAR VALLEJO SAC - PIURA, asesor de Tesis
+titulada: "Aplicativo móvil con reconocimiento facial para el control de asistencia laboral en
+la empresa Soluciones Múltiples Perú EIRL, Piura 2024", cuyos autores son NAVARRO
+VILELA JUAN CARLOS, ESTRADA MENDOZA KENLLY ALEXIS, constato que la
+investigación tiene un índice de similitud de 18%, verificable en el reporte de originalidad
+del programa Turnitin, el cual ha sido realizado sin filtros, ni exclusiones.
+He revisado dicho reporte y concluyo que cada una de las coincidencias detectadas no
+constituyen plagio. A mi leal saber y entender la Tesis cumple con todas las normas para
+el uso de citas y referencias establecidas por la Universidad César Vallejo.
+En tal sentido, asumo la responsabilidad que corresponda ante cualquier falsedad,
+ocultamiento u omisión tanto de los documentos como de información aportada, por lo
+cual me someto a lo dispuesto en las normas académicas vigentes de la Universidad
+César Vallejo.
+PIURA, 19 de Julio del 2024
+Apellidos y Nombres del Asesor:
+
+PACHECO PUMALEQUE ALEX ABELARDO
+DNI: 41651279
+ORCID: 0000-0001-9721-0730
+
+Firma
+Firmado electrónicamente
+por: AAPACHECOP el 1907-2024 12:54:11
+
+Código documento Trilce: TRI - 0823042
+
+ii
+
+FACULTAD DE INGENIERÍA Y ARQUITECTURA
+ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS
+
+Declaratoria de Originalidad de los Autores
+Nosotros, NAVARRO VILELA JUAN CARLOS, ESTRADA MENDOZA KENLLY ALEXIS
+estudiantes de la FACULTAD DE INGENIERÍA Y ARQUITECTURA de la escuela
+profesional de INGENIERÍA DE SISTEMAS de la UNIVERSIDAD CÉSAR VALLEJO SAC
+- PIURA, declaramos bajo juramento que todos los datos e información que acompañan la
+Tesis titulada: "Aplicativo móvil con reconocimiento facial para el control de asistencia
+laboral en la empresa Soluciones Múltiples Perú EIRL, Piura 2024", es de nuestra autoría,
+por lo tanto, declaramos que la Tesis:
+1.
+
+No ha sido plagiada ni total, ni parcialmente.
+
+2.
+
+Hemos mencionado todas las fuentes empleadas, identificando correctamente toda
+cita textual o de paráfrasis proveniente de otras fuentes.
+
+3.
+
+No ha sido publicada, ni presentada anteriormente para la obtención de otro grado
+académico o título profesional.
+
+4.
+
+Los datos presentados en los resultados no han sido falseados, ni duplicados, ni
+copiados.
+
+En tal sentido asumimos la responsabilidad que corresponda ante cualquier falsedad,
+ocultamiento u omisión tanto de los documentos como de la información aportada, por lo
+cual nos sometemos a lo dispuesto en las normas académicas vigentes de la Universidad
+César Vallejo.
+Nombres y Apellidos
+KENLLY ALEXIS ESTRADA MENDOZA
+DNI: 74395520
+ORCID: 0009-0007-4597-8757
+JUAN CARLOS NAVARRO VILELA
+DNI: 46021031
+ORCID: 0009-0003-1987-7830
+
+Firma
+Firmado electrónicamente
+por: KEESTRADAME el 1907-2024 12:24:35
+Firmado electrónicamente
+por: JUNAVARROVI el 1907-2024 12:06:34
+
+Código documento Trilce: TRI - 0823041
+
+iii
+
+Dedicatoria
+Como primicia de mi agradecimiento de esta tesis la
+dedico a Dios y a mi familia, cuyo amor y apoyo
+incondicional han sido mi mayor fuente de inspiración
+y motivación en este viaje académico.
+
+iv
+
+Agradecimiento
+Agradezco profundamente a Dios que el ser supremo,
+a mi familia, amigos, asesor y a todos los que brindaron
+su apoyo y orientación en la realización de esta tesis,
+cuya colaboración fue fundamental para alcanzar este
+logro académico.
+v
+
+Índice de contenidos
+Carátula………………………………….……………………………………..………..i
+Declaratoria de Autenticidad del Asesor.............................................................. ii
+Declaratoria de Originalidad de los Autores ....................................................... iii
+Dedicatoria ......................................................................................................... iv
+Agradecimiento .................................................................................................. v
+Índice de contenidos .......................................................................................... vi
+Índice de tablas ................................................................................................. vii
+Índice de figuras ............................................................................................... viii
+Resumen ............................................................................................................ ix
+Abstract .............................................................................................................. x
+I.
+
+INTRODUCCIÓN ......................................................................................... 1
+
+II.
+
+METODOLOGÍA ........................................................................................ 11
+
+III. RESULTADOS ........................................................................................... 17
+IV. DISCUSIÓN ............................................................................................... 23
+V.
+
+CONCLUSIONES ...................................................................................... 27
+
+VI. RECOMENDACIONES .............................................................................. 28
+
+REFERENCIAS ................................................................................................ 29
+ANEXOS .......................................................................................................... 36
+
+vi
+
+Índice de tablas
+Tabla 1. Definición operativa de la variable dependiente ................................. 13
+Tabla 2. Se describe la población de estudio de la investigación ..................... 13
+Tabla 3. Especificaciones del instrumento ....................................................... 14
+Tabla 4. Nombres de los expertos que realizaran la validación ....................... 15
+Tabla 5. Análisis descriptivo del primer indicador ............................................. 17
+Tabla 6. Análisis descriptivo del segundo indicador ......................................... 18
+Tabla 7. Prueba de normalidad del primer indicador ........................................ 19
+Tabla 8. Prueba de normalidad del segundo indicador .................................... 19
+Tabla 9. Prueba de rangos para el primer indicador ........................................ 20
+Tabla 10. Resultados de los estadísticos de contraste para el primer indicado 21
+Tabla 11. Correlaciones emparejadas (PITL) ................................................... 22
+Tabla 12. Estadísticas de comparación del segundo indicador (PITL) ............. 22
+
+vii
+
+Índice de figuras
+Figura 1. Esquema de diseño de investigación ............................................... 12
+Figura 2. Comparación de medias entre pre y post test del primer indicador . 17
+Figura 3. Comparación de medias entre pre y post test del segundo indicador
+......................................................................................................................... 18
+
+viii
+
+Resumen
+Esta investigación se relaciona con el Objetivo 9 de desarrollo sostenible,
+promoviendo infraestructuras resilientes e innovación, y contribuye a la meta 9.5
+al aumentar la investigación y capacidad tecnológica en sectores industriales de
+países en desarrollo. En el contexto descrito, se buscó determinar en qué medida
+un aplicativo móvil con reconocimiento facial mejora el control de asistencia
+laboral en la empresa Soluciones Múltiples Perú EIRL, Piura 2024. El enfoque
+empleado fue cuantitativo, de un tipo aplicado y su diseño fue preexperimental.
+Se estudiaron 20 registros de asistencia laboral, se usó el muestreo no
+probabilístico por conveniencia. Se hizo uso del fichaje para la obtención de
+datos y usando como instrumento la ficha de registro, se solicitó a expertos para
+que hagan la validación y se hizo el análisis a través de SPSS Statistics V.26.
+Los resultados demostraron eficiencia, logrando una disminución del 70.95% en
+el porcentaje de ausencias laborales y una reducción del 68.07% en las
+incidencias de tardanza laboral. Este trabajo introduce una herramienta práctica
+que puede ser replicada en otras empresas, contribuyendo a la estandarización
+de procesos de control de asistencia. Asimismo, resalta la importancia de
+integrar tecnologías avanzadas en la gestión empresarial para mejorar la
+productividad y el cumplimiento laboral.
+Palabras clave: Desarrollo sostenible, innovación tecnológica, capacidades
+tecnológicas, sectores industriales, objetivos de desarrollo.
+
+ix
+
+Abstract
+This research is related to Sustainable Development Goal 9, promoting resilient
+infrastructure and innovation, and contributes to goal 9.5 by increasing research
+and technological capacity in industrial sectors of developing countries. In the
+described context, we sought to determine to what extent a mobile application
+with facial recognition improves work attendance control in the company
+Soluciones Múltiples Perú EIRL, Piura 2024. The approach used was
+quantitative, of an applied type and its design was pre-experimental.
+20 work attendance records were studied, non-probabilistic convenience
+sampling was used. Recording was used to obtain data and using the registration
+form as an instrument, experts were asked to do the validation and the analysis
+was done through SPSS Statistics V.26. The results demonstrated efficiency,
+achieving a 70.95% decrease in the percentage of work absences and a 68.07%
+reduction in the incidences of work lateness. This work introduces a practical tool
+that can be replicated in other companies, contributing to the standardization of
+attendance control processes. Likewise, it highlights the importance of integrating
+advanced technologies in business management to improve productivity and
+labor compliance.
+Keywords: Sustainable development, technological innovation, technological
+capabilities, industrial sectors, development objectives.
+
+x
+
+

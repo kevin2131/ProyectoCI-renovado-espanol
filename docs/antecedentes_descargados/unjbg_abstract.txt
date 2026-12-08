@@ -1,0 +1,312 @@
+Tabla 22. Encuesta a Tesistas utilizando el sistema - Pregunta 2
+
+93
+
+Tabla 23. Encuesta a Tesistas utilizando el sistema - Pregunta 3
+
+94
+
+Tabla 24. Encuesta a Tesistas utilizando el sistema - Pregunta 4
+
+96
+
+Tabla 25. Encuesta a Tesistas utilizando el sistema - Pregunta 5.1
+
+97
+
+Tabla 26. Encuesta a Tesistas utilizando el sistema - Pregunta 5.2
+
+99
+
+Tabla 27. Encuesta a Tesistas utilizando el sistema - Pregunta 6
+
+100
+
+Tabla 28. Encuesta a Tesistas utilizando el sistema - Pregunta 7
+
+101
+
+Tabla 29. Encuesta a Asesores utilizando el sistema - Pregunta 1
+
+103
+
+Tabla 30. Encuesta a Asesores utilizando el sistema - Pregunta 2
+
+104
+
+Tabla 31. Encuesta a Asesores utilizando el sistema - Pregunta 3
+
+105
+
+Tabla 32. Encuesta a Asesores utilizando el sistema - Pregunta 4.1
+
+106
+
+Tabla 33. Encuesta a Asesores utilizando el sistema - Pregunta 4.2
+
+107
+
+Tabla 34. Encuesta a Asesores utilizando el sistema - Pregunta 5
+
+108
+
+Tabla 35. Encuesta a Asesores utilizando el sistema - Pregunta 6
+
+109
+
+Tabla 36. Encuesta a Asesores utilizando el sistema - Pregunta 7
+
+110
+
+Tabla 37. Resultado de sub-hipótesis 1 aplicando T-Student
+
+112
+
+Tabla 38. Resultado de sub-hipótesis 2 aplicando T-Student
+
+114
+
+Tabla 39. Resultado de hipótesis general aplicando T-Student
+
+115
+
+vii
+
+ÍNDICE DE FIGURAS
+
+Figura 1. Esquema básico de una Aplicación Web
+
+27
+
+Figura 2. Diagrama de la Calidad Interna/Externa de Software
+
+33
+
+Figura 3. Objetivos de la Gestión de Proyectos
+
+38
+
+Figura 4. Procesos de la gestión de proyectos
+
+39
+
+Figura 5. Diagrama de Gantt
+
+40
+
+Figura 6. Gestión del Proyecto - Ciclo de planificación-seguimiento
+control
+
+43
+
+Figura 7. Inicio de Sesión
+
+48
+
+Figura 8. Entorno Gráfico
+
+49
+
+Figura 9. Administración del Sistema
+
+50
+
+Figura 10. Roles de Usuario
+
+51
+
+Figura 11. Permisos de usuario
+
+52
+
+Figura 12. Usuarios del sistema
+
+53
+
+Figura 13. Módulo Empresas
+
+53
+
+Figura 14. Agregar Empresa
+
+54
+
+Figura 15. Módulo de Proyectos
+
+55
+
+Figura 16. Nuevo Proyecto
+
+56
+
+Figura 17. Módulo Tarea
+
+57
+
+Figura 18. Agregar nueva tarea
+
+58
+
+Figura 19. Formulario agregar tarea
+
+59
+
+Figura 20. Pestaña Detalles
+
+61
+
+Figura 21. Pestaña Fechas
+
+61
+
+Figura 22. Pestaña Dependencias
+
+62
+
+Figura 23. Pestaña Recursos Humanos
+
+63
+
+Figura 24. Información de tarea
+
+64
+
+Figura 25. Registro avance de tarea (Formulario Agregar Historial)
+
+65
+
+Figura 26. Formulario Agregar Fichero
+
+66
+
+Figura 27. Resultado de Encuesta a Asesores - Pregunta 1
+
+70
+
+Figura 28. Resultado de Encuesta a Asesores - Pregunta 2
+
+71
+
+Figura 29. Resultado de Encuesta a Asesores - Pregunta 3
+
+72
+
+Figura 30. Resultado de Encuesta a Asesores - Pregunta 4.2
+
+74
+
+Figura 31. Resultado de Encuesta a Asesores - Pregunta 5
+
+75
+
+Figura 32. Resultado de Encuesta a Asesores - Pregunta 6
+
+77
+
+Figura 33. Resultado de Encuesta a Asesores - Pregunta 7
+
+78
+
+Figura 34. Resultado de Encuesta a Tesistas - Pregunta 1
+
+80
+
+Figura 35. Resultado de Encuesta a Tesistas - Pregunta 2
+
+81
+
+Figura 36. Resultado de Encuesta a Tesistas - Pregunta 3
+
+83
+
+Figura 37. Resultado de Encuesta a Tesistas - Pregunta 4
+
+84
+
+Figura 38. Resultado de Encuesta a Tesistas - Pregunta 5.1
+
+86
+
+Figura 39. Resultado de Encuesta a Tesistas - Pregunta 5.2
+
+87
+
+Figura 40. Resultado de Encuesta a Tesistas - Pregunta 6
+
+89
+
+Figura 41. Resultado de Encuesta a Tesistas - Pregunta 7
+
+90
+
+Figura 42. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 1
+
+92
+
+ix
+
+Figura 43. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 2
+
+94
+
+Figura 44. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 3
+
+95
+
+Figura 45. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 4
+
+96
+
+Figura 46. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 5.1
+
+98
+
+Figura 47. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 5.2
+
+99
+
+Figura 48. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 6
+
+101
+
+Figura 49. Resultado de Encuesta a Tesistas utilizando el sistema Pregunta 7
+
+102
+
+Figura 50. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 1
+
+103
+
+Figura 51. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 2
+
+104
+
+Figura 52. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 3
+
+105
+
+Figura 53. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 4.1
+
+106
+
+Figura 54. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 4.2
+
+107
+
+x
+
+Figura 55. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 5
+
+108
+
+Figura 56. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 6
+
+109
+
+Figura 57. Resultado de Encuesta a Asesores utilizando el sistema Pregunta 7
+
+111
+
+xi
+
+

@@ -1,0 +1,52 @@
+# Referencia declarativa de los Jobs en Azure Container Apps (Consumption / Scale-to-Zero).
+# En reposo no mantiene réplicas activas (0 USD/hora en cómputo).
+# Sustituir <ACR_LOGIN_SERVER> y las variables secretas al aplicar o usar los comandos de infra/azure/README.md.
+
+apiVersion: 2024-03-01
+location: eastus2
+jobs:
+  - name: job-tesismcp-doc-worker
+    properties:
+      environmentId: /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-tesismcp-preview/providers/Microsoft.App/managedEnvironments/cae-tesismcp-preview
+      configuration:
+        triggerType: Manual
+        replicaTimeout: 1800
+        replicaRetryLimit: 0
+        manualTriggerConfig:
+          parallelism: 1
+          replicaCompletionCount: 1
+      template:
+        containers:
+          - name: doc-worker
+            image: <ACR_LOGIN_SERVER>/tesismcp-worker:latest
+            command:
+              - python
+              - backend/manage.py
+              - run_document_worker
+              - --once
+            resources:
+              cpu: 1.0
+              memory: 2.0Gi
+
+  - name: job-tesismcp-ai-worker
+    properties:
+      environmentId: /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/rg-tesismcp-preview/providers/Microsoft.App/managedEnvironments/cae-tesismcp-preview
+      configuration:
+        triggerType: Manual
+        replicaTimeout: 1800
+        replicaRetryLimit: 0
+        manualTriggerConfig:
+          parallelism: 1
+          replicaCompletionCount: 1
+      template:
+        containers:
+          - name: ai-worker
+            image: <ACR_LOGIN_SERVER>/tesismcp-worker:latest
+            command:
+              - python
+              - backend/manage.py
+              - run_ai_worker
+              - --once
+            resources:
+              cpu: 1.0
+              memory: 2.0Gi

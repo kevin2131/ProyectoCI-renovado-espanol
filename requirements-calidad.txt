@@ -1,0 +1,5 @@
+# Herramientas de desarrollo; instalar junto con requirements-backend.txt.
+pre-commit>=4,<5
+pytest-cov>=7,<8
+ruff>=0.17,<0.18
+pip-audit>=2.10,<3

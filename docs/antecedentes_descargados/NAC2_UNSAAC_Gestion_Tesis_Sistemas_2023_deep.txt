@@ -1,0 +1,509 @@
+UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO
+FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA,
+INFORMÁTICA Y MECÁNICA
+ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE
+SISTEMAS
+
+TESIS
+SISTEMA DE INFORMACIÓN PARA LA GESTIÓN DE PROYECTOS DE
+TESIS EN LA ESCUELA PROFESIONAL DE INGENIERÍA
+INFORMÁTICA Y DE SISTEMAS DE LA UNIVERSIDAD NACIONAL DE
+SAN ANTONIO ABAD DEL CUSCO
+PRESENTADO POR:
+Br. MELISSA BRIGGITTE ESPEJO FRANCO
+Br. JUAN CARLOS CONDORI LOPEZ
+
+PARA OPTAR AL TÍTULO PROFESIONAL
+DE INGENIERO INFORMÁTICO Y DE
+SISTEMAS
+
+ASESOR:
+Dr. JAVIER ARTURO ROZAS HUACHO
+
+CUSCO – PERÚ
+2026
+
+Página 1 de 286 - Portada
+
+Identificador de la entrega trn:oid:::27259:600845858
+
+Juan Carlos - Melissa CONDORI - ESPEJO
+Tesis CONDORI LOPEZ - ESPEJO FRANCO - Final.pdf
+Universidad Nacional San Antonio Abad del Cusco
+
+Detalles del documento
+Identificador de la entrega
+trn:oid:::27259:600845858
+
+282 páginas
+
+Fecha de entrega
+
+42.404 palabras
+
+17 jun 2026, 7:20 p.m. GMT-5
+
+258.754 caracteres
+
+Fecha de descarga
+17 jun 2026, 7:27 p.m. GMT-5
+Nombre del archivo
+Tesis CONDORI LOPEZ - ESPEJO FRANCO - Final.pdf
+Tamaño del archivo
+5.7 MB
+
+Página 1 de 286 - Portada
+
+Identificador de la entrega trn:oid:::27259:600845858
+
+Página 2 de 286 - Descripción general de integridad
+
+Identificador de la entrega trn:oid:::27259:600845858
+
+2% Similitud general
+El total combinado de todas las coincidencias, incluidas las fuentes superpuestas, para ca…
+
+Filtrado desde el informe
+Bibliografía
+Texto citado
+Texto mencionado
+Coincidencias menores (menos de 20 palabras)
+Trabajos entregados
+
+Fuentes principales
+2%
+
+Fuentes de Internet
+
+0%
+
+Publicaciones
+
+0%
+
+Trabajos entregados (trabajos del estudiante)
+
+Marcas de integridad
+N.º de alertas de integridad para revisión
+No se han detectado manipulaciones de texto sospechosas.
+
+Los algoritmos de nuestro sistema analizan un documento en profundidad para
+buscar inconsistencias que permitirían distinguirlo de una entrega normal. Si
+advertimos algo extraño, lo marcamos como una alerta para que pueda revisarlo.
+Una marca de alerta no es necesariamente un indicador de problemas. Sin embargo,
+recomendamos que preste atención y la revise.
+
+Página 2 de 286 - Descripción general de integridad
+
+Identificador de la entrega trn:oid:::27259:600845858
+
+Dedicatoria
+A mi mamá, por su amor infinito, su fortaleza y
+por enseñarme a seguir adelante incluso
+cuando todo parecía difícil.
+A mi hermana, por iluminar cada momento.
+A mi tío Walter, porque su confianza ha sido
+uno de mis mayores motores para no rendirme.
+A la memoria de mi papá Betito, quien vive en
+mi corazón.
+Melissa
+
+A mis padres,
+a
+por su constante orientación y
+porn impulsarme a culminar esta etapa,
+contribuyendo así al logro de este objetivo.
+C
+a
+r
+l
+o
+
+I
+
+Juan Carlos
+
+Agradecimientos
+Deseamos expresar nuestra profunda gratitud a quienes hicieron posible la culminación de este
+proyecto.
+Al Dr. Javier Arturo Rozas Huacho, por su invaluable guía y apoyo constante. Agradecemos su
+disposición para compartir sus conocimientos, así como la paciencia y orientación que nos brindó
+en cada etapa de esta investigación.
+Al Sr. Rimber, por su excelente actitud y el tiempo que nos dedicó. Su dominio sobre el flujo del
+sistema y la documentación facilitada fueron piezas clave para comprender los procesos y llevar a
+cabo este trabajo con éxito.
+Finalmente, un agradecimiento especial a todos nuestros familiares.
+
+II
+
+Resumen
+El presente trabajo aborda la problemática observable en la gestión del proceso de tesis en
+la Escuela Profesional de Ingeniería Informática y de Sistemas de la UNSAAC, verificable a partir
+de la experiencia directa como estudiantes y del análisis del reglamento de grados y títulos vigente.
+Dicha problemática se manifiesta en la falta de comunicación oportuna entre los actores
+involucrados, retrasos en las etapas de revisión y dictamen, alta dependencia de la presencialidad
+y errores recurrentes en la generación manual de documentos administrativos. Estas deficiencias
+generan demoras, reprocesos y desmotivación en los tesistas, afectando la culminación del proceso
+de titulación.
+Ante esta situación, el objetivo general fue desarrollar e implementar un sistema de información
+web que permita optimizar el seguimiento de los procesos administrativos de tesis, controlar los
+tiempos de revisión y minimizar errores en la gestión documental. El sistema abarca las cuatro
+etapas principales del proceso: inscripción del plan de tesis, nombramiento de dictaminantes,
+dictamen final, y nombramiento de jurado con definición de fecha, hora y lugar de sustentación.
+Para el desarrollo se empleó una metodología ágil basada en Scrum, utilizando Angular, Bun.js,
+PostgreSQL, AWS y MailerSend, con despliegue mediante contenedores Docker.
+Los resultados demuestran que el sistema mejora la gestión integral del proceso al centralizar y
+automatizar los flujos de trabajo, habilitar notificaciones oportunas y automatizar la generación de
+documentos administrativos, reduciendo significativamente la dependencia de procedimientos
+manuales y favoreciendo una administración académica más eficiente y digitalizada.
+Palabras clave: Sistema de información, Gestión de tesis, Automatización documental,
+Metodología ágil, Aplicación web
+
+III
+
+Abstract
+This work addresses the observable deficiencies in the thesis management process at the
+Professional School of Computer and Systems Engineering of UNSAAC, verifiable through direct
+experience as students of the school and through the analysis of the current degree regulations.
+These deficiencies manifest as lack of timely communication among stakeholders, delays in the
+review and opinion stages, excessive dependency on in-person procedures, and recurring errors in
+the manual generation of administrative documents. Such shortcomings result in delays, rework,
+and demotivation among thesis students, directly affecting the completion of the degree process.
+In response, the general objective was to develop and implement a web-based information system
+to optimize the monitoring of thesis administrative processes, control review timelines, and
+minimize errors in document management. The system covers the four main stages of the process:
+thesis plan enrollment, appointment of reviewers, final opinion, and appointment of the
+examination board including the definition of the date, time, and venue of the thesis defense.
+The system was developed using an agile Scrum-based methodology, with Angular, Bun.js,
+PostgreSQL, AWS, and MailerSend, deployed using Docker containers.
+The results demonstrate that the system improves the overall management of the thesis process by
+centralizing and automating workflows, enabling timely notifications, and automating the
+generation of administrative documents, significantly reducing dependency on manual procedures
+and promoting a more efficient and digitalized academic administration.
+Keywords: Information system, Thesis management, Document automation, Agile methodology,
+Web application.
+IV
+
+Introducción
+La gestión administrativa del proceso de tesis representa una de las etapas más complejas
+dentro del ciclo de formación profesional universitaria. En la Escuela Profesional de Ingeniería
+Informática y de Sistemas de la Universidad Nacional San Antonio de Abad del Cusco
+(UNSAAC), dicho proceso comprende una serie de etapas secuenciales —inscripción del plan de
+tesis, nombramiento de dictaminantes, dictamen final y nombramiento de jurado con definición
+de fecha, hora y lugar de sustentación— que involucran a múltiples actores: estudiantes,
+docentes revisores, dictaminantes, personal administrativo y autoridades académicas.
+Sin embargo, este proceso se ha venido desarrollando de manera predominantemente
+manual y presencial, lo que ha generado una serie de dificultades recurrentes: falta de
+comunicación oportuna sobre observaciones en los documentos presentados, retrasos en las
+etapas de revisión y dictamen por la alta carga laboral de los docentes, necesidad de seguimiento
+presencial constante por parte de los estudiantes, y errores humanos en la generación de
+documentos administrativos como resoluciones, los cuales obligan a rehacer trámites ya
+concluidos. Estas deficiencias afectan directamente la motivación de los estudiantes y prolongan
+innecesariamente los tiempos de titulación.
+Frente a esta problemática, el presente trabajo propone el desarrollo e implementación de
+un sistema de información web orientado a digitalizar, centralizar y automatizar los procesos
+administrativos de gestión de tesis. La solución tecnológica desarrollada integra módulos de
+registro y seguimiento de expedientes, notificaciones automáticas, flujos de trabajo digitales y
+generación automatizada de documentos, con el fin de reducir la dependencia de procedimientos
+manuales y mejorar la coordinación entre todos los actores del proceso.
+V
+
+El documento se encuentra organizado en cuatro capítulos. El Capítulo 1 presenta los
+aspectos generales de la investigación, incluyendo el planteamiento del problema, la
+justificación, los objetivos y la metodología empleada. El Capítulo 2 desarrolla el marco teórico,
+abordando los antecedentes, fundamentos conceptuales y las tecnologías utilizadas. El Capítulo 3
+describe el modelado, diseño e implementación del sistema, detallando los requisitos, los
+diagramas de procesos, la arquitectura y las pruebas realizadas. Finalmente, el Capítulo 4
+presenta los resultados obtenidos y la validación de los objetivos específicos, seguido de las
+conclusiones y recomendaciones derivadas del trabajo
+
+VI
+
+Listado de abreviaturas
+Abreviatura
+
+Descripción
+
+UNSAAC
+
+Universidad Nacional San Antonio de Abad del Cusco
+
+EPIIS
+
+Escuela Profesional de Ingeniería Informática y de Sistemas
+
+SI
+
+Sistema de Información
+
+BD
+
+Base de Datos
+
+API
+
+Application
+
+Programming
+
+Interface
+
+Aplicaciones)
+REST
+
+Representational State Transfer
+
+HTTP
+
+Hypertext Transfer Protocol
+
+HTTPS
+
+Hypertext Transfer Protocol Secure
+
+HTML
+
+HyperText Markup Language
+
+CSS
+
+Cascading Style Sheets
+
+JS
+
+JavaScript
+
+AWS
+
+Amazon Web Services
+
+S3
+
+Simple Storage Service
+
+SPA
+
+Single Page Application
+
+VII
+
+(Interfaz
+
+de
+
+Programación
+
+de
+
+ORM
+
+Object-Relational Mapping
+
+BPMN
+
+Business Process Model and Notation
+
+UML
+
+Unified Modeling Language
+
+RF
+
+Requisito Funcional
+
+RNF
+
+Requisito No Funcional
+
+SMTP
+
+Simple Mail Transfer Protocol
+
+JWT
+
+JSON Web Token
+
+JSON
+
+JavaScript Object Notation
+
+UI
+
+User Interface (Interfaz de Usuario)
+
+UX
+
+User Experience (Experiencia de Usuario)
+
+VIII
+
+Índice General
+
+Dedicatoria ...................................................................................................................................... II
+Agradecimientos ............................................................................................................................. II
+Resumen........................................................................................................................................ III
+Abstract ......................................................................................................................................... IV
+Introducción ................................................................................................................................... V
+Listado de abreviaturas ................................................................................................................ VII
+Índice General .............................................................................................................................. IIX
+Índice de Figuras ......................................................................................................................XVIII
+Índice de tablas ........................................................................................................................XXIII
+1. Aspectos Generales ..................................................................................................................... 1
+1.1.
+
+Planteamiento del problema ................................................................................ 1
+
+1.1.1.
+
+Descripción del Problema .............................................................................. 1
+
+1.1.2.
+
+Identificación del Problema ........................................................................... 2
+
+1.1.3.
+
+Formulación del Problema ............................................................................. 4
+
+1.2.
+
+Justificación ........................................................................................................ 4
+
+1.3.
+
+Objetivos ............................................................................................................. 6
+
+1.3.1.
+
+Objetivo General ............................................................................................ 6
+
+1.3.2.
+
+Objetivos Específicos..................................................................................... 6
+IX
+
+1.4.
+
+Alcances y Limitaciones ..................................................................................... 7
+
+1.4.1.
+
+Alcances ......................................................................................................... 7
+
+1.4.2.
+
+Limitaciones ................................................................................................... 8
+
+1.5. Metodología ............................................................................................................. 9
+2. Marco Teórico ........................................................................................................................... 12
+2.1.
+
+Antecedentes ..................................................................................................... 12
+
+2.1.1.
+
+Antecedentes Nacionales ............................................................................. 12
+
+2.1.2.
+
+Antecedentes Internacionales....................................................................... 16
+
+2.2.
+
+Fundamentos teóricos ....................................................................................... 20
+
+2.2.1 Metodologías Ágiles de Desarrollo de Software ............................................. 20
+2.2.2.
+
+Gestión Académica ...................................................................................... 21
+
+2.2.3.
+
+Sistema de información................................................................................ 22
+
+2.2.4.
+
+Proceso de Gestión de tesis .......................................................................... 23
+
+2.3.
+
+Computación en la nube y almacenamiento de documentos ............................ 25
+
+2.4.
+
+Tecnologías de Desarrollo del Sistema Web .................................................... 25
+
+2.4.1
+
+Backend: Bun.js ............................................................................................ 25
+
+2.4.2.
+
+Frontend: Angular ........................................................................................ 26
+
+2.4.3.
+
+Base de datos: PostgreSQL .......................................................................... 27
+
+2.4.4.
+
+Almacenamiento en la nube: Amazon Web Services (AWS) ..................... 27
+
+2.4.5. Herramientas de mensajería: MailerSend ....................................................... 28
+X
+
+2.5.
+
+Herramientas de despliegue .............................................................................. 28
+
+2.5.1. Docker: Plataforma de Containerización ........................................................ 29
+2.6.
+
+Estado del arte ................................................................................................... 30
+
+3. Desarrollo del sistema ............................................................................................................... 32
+3.1
+
+Introducción ...................................................................................................... 32
+
+3.2
+
+Sprint 0: Análisis, Diseño e Inception .............................................................. 33
+
+3.2.1 Agile Inception................................................................................................. 33
+3.2.2 Levantamiento de Requisitos ........................................................................... 34
+3.2.3
+
+Modelado de Procesos del Sistema (BPMN) ................................................ 43
+
+3.2.4 Casos de Uso - Versión Inicial......................................................................... 61
+Fase 1: Inscripción de plan de tesis........................................................................... 61
+Fase 2: Nombramiento de dictaminantes .................................................................. 70
+Fase 3: Dictamen final .............................................................................................. 76
+Fase 4: Nombramiento de jurado, fecha, hora y lugar de sustentación .................... 80
+3.2.5.
+
+Diseño de interfaz de Usuario ...................................................................... 85
+
+3.2.6.
+
+Diseño de base de datos ............................................................................... 87
+
+3.2.7.
+
+Casos de Prueba ........................................................................................... 90
+
+3.3
+
+Sprint 1 .............................................................................................................. 92
+
+3.3.1.
+
+Implementación del Backend - Etapa 1 ....................................................... 92
+
+3.3.2.
+
+Implementación del Frontend - Etapa 1 ....................................................... 93
+XI
+
+

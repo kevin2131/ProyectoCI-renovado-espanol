@@ -1,0 +1,24 @@
+sequenceDiagram
+  actor U as Tesista
+  participant UI as Frontend web
+  participant API as Backend Django/API
+  participant J as Job de generación
+  participant AD as Adaptador BYOA local
+  participant AG as Agente/CLI del usuario
+  participant DB as PostgreSQL
+  U->>UI: Solicita propuesta para tarea
+  UI->>API: Envía petición autenticada y contexto permitido
+  API->>DB: Valida permiso y registra job
+  API-->>UI: Identificador y estado inicial
+  UI->>API: Consulta estado (polling)
+  API->>J: Reclama job
+  J->>AD: Ejecuta solicitud
+  AD->>AG: Envía entrada al agente configurado
+  AG-->>AD: Devuelve salida
+  AD-->>J: Resultado estructurado
+  J->>DB: Persiste propuesta y procedencia
+  UI->>API: Consulta resultado
+  API-->>UI: Propuesta, estado y metadatos
+  U->>UI: Acepta o rechaza
+  UI->>API: Registra decisión
+  API->>DB: Conserva decisión y, si se acepta, crea revisión nueva

@@ -1,0 +1,696 @@
+Many Heads Are Better Than One: Improved Scientific Idea Generation
+by A LLM-Based Multi-Agent System
+
+arXiv:2410.09403v4 [cs.AI] 27 May 2025
+
+Haoyang Su1, * , Renqi Chen1, * , Shixiang Tang1,5,† , Zhenfei Yin3 , Xinzhe Zheng1 ,
+Jinzhe Li1 , Biqing Qi1 , Qi Wu4 , Hui Li4 , Wanli Ouyang1,5 , Philip Torr3 ,
+Bowen Zhou1,6 , Nanqing Dong1,2,†,‡
+1
+Shanghai Artificial Intelligence Laboratory 2 Shanghai Innovation Institute
+3
+Department of Engineering Science, University of Oxford
+4
+Shanghai Institute for Science of Science
+5
+Department of Information Engineering, Chinese University of Hong Kong
+6
+Department of Electronic Engineering, Tsinghua University
+Abstract
+scientific discovery has the potential to revolutionThe rapid advancement of scientific progress
+requires innovative tools that can accelerate
+knowledge discovery. Although recent AI
+methods, particularly large language models
+(LLMs), have shown promise in tasks such as
+hypothesis generation and experimental design,
+they fall short of replicating the collaborative
+nature of real-world scientific practices, where
+diverse experts work together in teams to tackle
+complex problems. To address the limitations,
+we propose an LLM-based multi-agent system,
+i.e., Virtual Scientists (V IR S CI), designed to
+mimic the teamwork inherent in scientific research. V IR S CI organizes a team of agents
+to collaboratively generate, evaluate, and refine research ideas. Through comprehensive
+experiments, we demonstrate that this multiagent approach outperforms the state-of-theart method in producing novel scientific ideas.
+We further investigate the collaboration mechanisms that contribute to its tendency to produce
+ideas with higher novelty, offering valuable insights to guide future research and illuminating
+pathways toward building a robust system for
+autonomous scientific discovery. The code is
+available at https://github.com/open-sci
+encelab/Virtual-Scientists.
+
+1
+
+Introduction
+
+The rapid acceleration of scientific research necessitates innovative tools for exploring new concepts and tackling complex challenges (Park
+et al., 2023b). Automatic scientific discovery has
+emerged as a promising solution to accelerate innovation, aligning with the ultimate goal within the
+scientific community (Langley, 1987). With the development of artificial intelligence (AI), automatic
+* Equal contribution.
+†
+
+Corresponding authors:
+Nanqing Dong (dongnanqing@pjlab.org.cn) and Shixiang Tang (tangshixiang@pjlab.org.cn).
+‡
+Project lead.
+
+ize how research is conducted by automating key
+steps in the scientific process, ranging from hypothesis generation to experimental design (Raghu and
+Schmidt, 2020; Spangler et al., 2014).
+Recent works like AI Scientist (Lu et al., 2024),
+ResearchTown (Yu et al., 2024), and HypoGen (Qi
+et al., 2024) leverage LLMs (OpenAI, 2023; Dubey
+et al., 2024) as intelligent agents to simulate the
+scientific idea generation process and advance automatic scientific discovery at various stages, including literature review (Shi et al., 2023; Hsu et al.,
+2024) and experimental design (Wu et al., 2023;
+Huang et al., 2024). However, these efforts either
+rely on a single-agent system, overlooking the collaborative nature of real-world research (Kayacik
+et al., 2019; Gauch, 2003; Linsey et al., 2005), or
+employ an oversimplified collaboration framework
+and unrealistic data (e.g. manually crafted personal
+profiles, synthetic collaboration networks) to model
+a multi-agent system, failing to capture the dynamic relationships that characterize real scientific
+teams. Consequently, they provide limited insights
+into multi-agent collaboration, which is essential
+for advancing autonomous scientific discovery.
+To address these limitations, we build a virtual
+Scientific Research Ecosystem to benchmark the potential of multi-agent systems in scientific idea generation. Specifically, Scientific Research Ecosystem
+is a digit twin of research communities at the given
+time point, e.g., Jan 1st, 2024. It have three components: (1) virtual scientists whose backgrounds
+and publications are cloned from real scientists at
+that moment, (2) a past paper database where papers are published before that moment and (3) a
+contemporary paper database where papers are published after that moment. To evaluate the novelty
+of the generated ideas, we introduce three metrics
+from different perspectives: dissimilarity to past
+papers, alignment with research trends, and the potential influence on contemporary research (Shao
+
+Scientist 0
+
+2. Topic Discussion
+I am very excited to be part of the team! My
+research expertise is in data security. Scientist 1
+has extensive experience with framework design,
+could this be applied to research in data security?
+
+Scientist 1
+Thanks for the invitation! I believe that by
+combining my research expertise, we can design
+more user-friendly systems…
+
+1. Collaborator Selection
+
+Scientist 1
+
+Action: [Yes].
+Reason: My research interest…
+
+Scientist 0
+I have refined the Abstract.
+Title: Enhanced Hybrid Access...
+Abstract: Enhanced Hybrid Access Control Model...
+
+Scientist 2
+
+...
+
+...
+
+Action: [No].
+Reason: I am not interested…
+
+Output: a team of the Scientist 0.
+
+Revise or come up with a new idea (𝐾 turns)
+
+Scientist 2
+
+...
+
+This is the finalized Abstract.
+Title: Enhanced Hybrid Access Control Model...
+Abstract: Access control systems…
+
+Team discussion (𝐾 turns)
+
+Scientist 0
+Considering our backgrounds and K turns of
+discussion, I have decided to select our topic as
+“A Hybrid Access Control Model for Advanced
+Data Management Systems”.
+
+5. Abstract Generation
+Title: Enhanced Hybrid Access Control Model
+(HACM) for Scalable Spatially Aware ContextAware Access Control Systems
+Abstract: Access control systems have evolved to...
+
+Would you like to join my
+team for scientific research?
+
+Scientist 2
+My research interest is ..., and I think we can…
+
+Scientist 3
+
+Team Leader
+
+Scientist 0
+
+Scientist 0
+
+VIRSCI
+
+Self-review: [Successful].
+By checking the database, I think the similarity
+between the existing paper and ours is not high…
+
+Output: A selected topic.
+
+Output: A generated abstract.
+Scientist 2
+
+3. Idea Generation
+My idea: (1) to design a temporal logic-based framework...; (2) the
+objective is...; (3) the implementation steps are...
+Its Clarity score is 8, Feasibility score is 7, and Novelty score is 9.
+
+Scientist 3
+
+Paper
+Database
+
+...
+
+Revise or come up with a new idea (𝐾 turns), then store the idea
+with a high mark
+Output: A list of candidate ideas.
+
+4. Novelty Assessment
+Selection: [Idea 1].
+Reason: I choose idea 1 because idea 0 and idea are similar to the
+existing paper…
+
+...
+
+My idea: (1) to design a Hybrid Access Control Model (HACM)…; (2)
+the implementation steps are:…; (3) the evaluation metrics are:…
+Its Clarity score is 9, Feasibility score is 8, and Novelty score is 9.
+
+Scientist 1
+
+Think and vote (𝐾 turns)
+
+Scientist 0
+After everyone’s voting, we ultimately decide to adopt idea 1.
+Output: A selected idea.
+
+Figure 1: The proposed LLM-based multi-agent system, V IR S CI, includes five key steps: Collaborator Selection,
+where a research team is assembled; Topic Discussion, where the research topic is determined; Idea Generation,
+where team members propose and refine ideas; Novelty Assessment, where ideas are evaluated and voted on to select
+the best one; and Abstract Generation, where the selected idea is developed into a complete abstract.
+
+et al., 2020; Yang et al., 2022). By comparing the
+generated abstract against two paper databases, we
+ensure the generated ideas are innovative and align
+with emerging scientific directions, validating the
+effectiveness of our approach. Real examples and
+their professional analysis are shown in Appx. F.
+Based on the virtual Scientific Research Ecosystems, we propose an LLM-based multi-agent system, Virtual Scientists (V IR S CI), designed to harness the potential of LLM agents in assisting
+autonomous scientific idea generation. Leveraging the inherent human-like reasoning capabilities of LLMs (Xie et al., 2024), V IR S CI simulates
+the collaborative process of generating scientific
+ideas (Perry-Smith and Mannucci, 2017; Muzzio
+and Gama, 2024), by the following five steps (see
+Fig. 1): (1) Collaborator Selection, (2) Topic Selection, (3) Idea Generation, (4) Idea Novelty Assessment, and (5) Abstract Generation. In Collaborator
+Selection stage, given a randomly selected agent as
+the team leader, it will exploit historical co-authors
+based on its collaboration history and academic
+social networks, while also exploring potential collaborators whose expertise and research interests
+align with the team’s goals (March, 1991; Rzhetsky
+et al., 2015; Zeng et al., 2019). In Topic Selection
+stage, the scientists will discuss topics of common
+interest. The discussion will be terminated and
+restarted if a consensus cannot be achieved among
+
+the majority of the team. The scientists who are
+not interested can choose to leave the discussion
+at will. Otherwise, the discussion continues until
+a final topic is determined. In the Idea Generation
+stage, the virtual scientists retrieve relevant papers
+from the past paper database and engage in both
+inter- and intra-team discussions, where collaborators participate in iterative dialogues based on
+their backgrounds. This inter- and intra-team discussion distinguishes our approach from previous
+group discussion patterns (Zhang et al., 2024; Qi
+et al., 2024; Qian et al., 2024), enabling agents
+within the team to proactively seek advice from
+external agents (inter-team) through an “Invitation
+Mechanism”, while effectively balancing diverse
+perspectives within the team (intra-team). Once the
+discussions are over, the Abstract Generation stage
+begins, and the team generates a comprehensive
+abstract that encapsulates the proposed ideas.
+We conduct extensive experiments to verify the
+effectiveness of V IR S CI in producing novel scientific ideas on both single-discipline and multidiscipline datasets. The findings prove that the
+multi-agent system improves the single-agent executive by, on average, +13.8% and +44.1% in
+alignment with and potential impacts on contemporary research, respectively. Furthermore, our
+experiments investigate collaboration mechanisms
+among agents that influence the performance of
+
+idea generation. The patterns observed in the experimental results align with findings from prior
+Science of Science studies (Fortunato et al., 2018;
+Wu et al., 2019; Zeng et al., 2021; Shi and Evans,
+2023) published in Top venues, e.g., Science and
+Nature, providing valuable insights to guide future
+research toward autonomous scientific discovery.
+Our core contributions are as follows:
+1) To the best of our knowledge, we propose the
+first multi-agent system with a scientific research
+ecosystem for conducting and benchmarking scientific collaborations, named V IR S CI, where real data
+is used for role-playing and objective evaluation.
+2) To simulate a reliable scientific collaboration process, we propose an end-to-end pipeline
+that spans team organization to idea generation. A
+novel inter- and intra-team discussion mechanism
+is introduced to promote communication topology
+and enhance the simulation realism.
+3) Extensive experiments demonstrate that multiagent collaboration improves outcome quality, surpassing existing methods. We also conduct systematic experiments to investigate factors influencing
+the system, with findings aligning with established
+principles from the Science of Science, such as
+fresh teams tend to generate more innovative research, underscoring V IR S CI’s reliability as a powerful tool for autonomous scientific discovery.
+
+2
+
+Related Work
+
+2.1
+
+AI for Scientific Discovery
+
+In recent years, AI has transformed scientific discovery by offering powerful tools to enhance research processes (Xu et al., 2021). Generative AI,
+in particular, accelerates basic scientific discoveries
+by tackling complex tasks such as molecular identification (Vignac et al., 2022), protein structure
+prediction (Abramson et al., 2024), and proteomics
+research (Ding et al., 2024), significantly reducing
+experimental iteration times. Besides, with the advent of LLMs, AI methodologies can step further
+and collaborate in streamlining critical stages of
+the scientific pipeline, including hypothesis generation, experimental design, data acquisition, and
+analysis(Zheng et al., 2023; Wang et al., 2023;
+Miret and Krishnan, 2024; Wysocki et al., 2024;
+Lu et al., 2024; Si et al., 2024). Nevertheless, these
+approaches lack the collaborative nature of the scientists intrinsic to real-world research. V IR S CI is
+the first to harness the power of an LLM-based
+multi-agent system to facilitate the generation of
+
+research ideas in autonomous scientific discovery.
+2.2
+
+Collaboration in Multi-Agent Systems
+
+A multi-agent system for team collaboration leverages autonomous agents to coordinate, communicate, and solve tasks within a shared environment, simulating human teamwork dynamics (Dorri et al., 2018). Traditional systems typically rely on semi-autonomous agents using explicit protocols and structured messages to achieve
+shared goals (Dunin-Keplicz and Verbrugge, 2011;
+Bakliwal et al., 2018). The emergence of LLMs has
+reshaped this landscape by enabling agents to communicate in natural language, fostering more intuitive and flexible interactions (Park et al., 2023a).
+Studies have demonstrated that LLM-based multiagent systems outperform single-agent setups in
+tasks such as programming, game playing, and
+complex reasoning (Du et al., 2024; Wang et al.,
+2024; Light et al., 2023). However, prior multiagent frameworks (Qi et al., 2024; Yu et al., 2024)
+for focused scientific idea generation (1) lack dynamic team composition, restricting team members
+from accessing insights beyond their initial group,
+and (2) do not incorporate real scientist data and
+collaboration relationship, leading to impractical
+conclusions. To overcome these limitations, we introduce an inter- and intra-team discussion mechanism, enabling flexible collaboration among virtual
+scientists (supported by real data) and fostering the
+generation of de novo scientific ideas.
+
+3
+
+The V IR S CI
+
+In this paper, we aim to build a multi-agent system
+using real-world academic datasets to simulate how
+a scientist assembles a research team and collaboratively generates an abstract that details a novel
+scientific idea1 . Our V IR S CI system consists of
+two components: a scientific research ecosystem
+and a multi-agent system for scientific collaboration and idea generation.
+3.1
+
+The Scientific Research Ecosystem
+
+The scientific research ecosystem comprises two
+main components: paper information and corresponding author information ranging from year
+1
+
+An abstract effectively represents the key aspects of scientific research and serves as a concise reflection of its novelty.
+Additionally, considering the computational constraints, we
+focused our evaluation primarily on the generated abstracts
+rather than the full texts. This allows us to assess the system’s
+contributions while efficiently utilizing available resources.
+
+Team Construction
+Team Leader
+
+✔ ✔
+
+✔
+
+❌
+
+Affiliation
+
+Collaborative
+Discussion
+
+…
+
+…
+
+Research Interest
+Citation Count
+
+💡
+🤔
+
+Knowledge
+Bank
+
+Name
+
+Task-defined Prompt
+
+Scientist
+Team
+
+Scientist
+Team
+
+Knowledge Bank
+
+Team Discussion
+
+Paper
+Database
+
+👍
+× 𝐾 turns
+
+Collaboration History
+
+Paper Database
+ID
+
+Title
+
+Citation
+
+Abstract
+
+Figure 2: Key components of the proposed system. The left section illustrates the collaborator selection process,
+where the team leader forms a research team. The middle section highlights the discussion routine, a fundamental
+part of every step in the system, where the team engages in collaborative dialogue to progress through tasks. The
+right section depicts the architecture of the author knowledge bank and paper database, which provide critical
+information used throughout the collaboration process.
+
+ystart to yend . First, we select a year ybound as a
+time point and split the papers into two subsets:
+past papers Bpast and contemporary papers Bcon .
+We further extract authors from Bpast to form the
+complete set of scientists S, with each scientist’s
+background information stored in the author knowledge bank, and the adjacency matrix A, which represents the collaboration counts between scientists.
+Past Paper Database. To construct the past paper database Bpast using the Faiss2 (Johnson et al.,
+2019), we selected papers published before the
+ybound . Each paper includes essential information
+such as its title, citation count, and abstract.
+Contemporary Paper Database. The contemporary paper database Bcon , also constructed with
+Faiss, consists of papers published after ybound .
+Similarly, each paper’s basic information is structured in the same way as the past papers. Although
+using papers from this time range may raise concerns about data leakage, given that LLMs are
+trained on data within this period, we will explain
+in detail why this does not pose a threat to the
+overall validity of our experiments in Appx. A.
+Author Knowledge Bank. For each scientist in
+S, we extract their basic profile from the preprocessed dataset (More details are shown in
+Sec. 4.1), which includes their name, affiliations,
+citation count, research interests, and collaboration
+history. Using the KnowledgeBank module from
+AgentScope (Gao et al., 2024), we embed these
+scientist profiles into the author knowledge bank.
+This allows agents to quickly access and familiarize
+themselves with other initialized agents’ informa2
+
+Faiss is a Python library designed for efficient similarity
+search and clustering of dense vectors.
+
+tion. Notably, real author names are masked to
+prevent data leakage and privacy problems during
+agent initialization (See Sec. 7).
+Adjacency Matrix. Given the scientist set S, let A
+represent the adjacency matrix, where Ai,j denotes
+the number of times that scientist i has collaborated
+with scientist j. To prevent agents from always
+choosing previously collaborated scientists, overlooking the benefit of fresh collaborations that often
+lead to more original and impactful research (Zeng
+et al., 2021), we increment all values in A by 1
+(more experiments about the increment function in
+Appx. D.4). This adjustment ensures an exploreexploit mechanism, allowing scientists with no
+prior collaborations a chance to be selected, thereby
+encouraging agents to explore new partnerships.
+3.2
+
+The Multi-agent System
+
+We first randomly sample a scientist s0 from S
+as the team leader. The team leader then follows
+these steps to produce an abstract: (1) Collaborator
+Selection, (2) Topic Discussion, (3) Idea Generation, (4) Idea Novelty Assessment, and (5) Abstract
+Generation. To help each agent become familiar
+with the backgrounds of other team members without overloading the initialization prompt, we employ retrieval-augmented generation (RAG) (Lewis
+et al., 2020), used throughout all five steps. All necessary prompts and example scenarios are shown
+in Appx. H and I.
+Collaborator Selection. The first step in our
+system is to form a team of scientists, T =
+{s0 , . . . , si , . . . , sn }, where n denotes the team
+size. When s0 is selecting collaborators, we convert the adjacency matrix, A, into a probability
+
+distribution using the following equation: Pi,j =
+Ai,j
+PN
+, where N denotes the size of S. This alj=1 Ai,j
+
+lows the team leader to iteratively send invitations
+to preferred collaborators. Upon receiving an invitation, the invited scientist evaluates whether to join
+the team using the chain-of-thought process (Wei
+et al., 2022), considering the profiles of s0 and the
+current team members. If accepted, the scientist is
+added to the team T . This process continues until
+the pre-defined team size n is reached.
+Topic Discussion. The next step is to propose
+a research topic, which will guide the research
+direction. Inspired by multi-round collaboration (Mezirow, 2003; Sunstein, 2005; Amgoud and
+Prade, 2009) and multi-agent collaboration strategies (Xu et al., 2023; Zhang et al., 2024; Shinn
+et al., 2024), we design an inter- and intra-team discussion mechanism. In this mechanism, team members engage in discussions based on a specific task
+description prompt (inter-team discussion). The default discussion mechanism between agents follows
+a round-table format with a sequential progression
+(Additional discussion topologies are presented in
+Appx. D.3.1). This process is also applied to subsequent collaboration steps. While allowing agents
+to decide when to stop the discussion would better
+reflect real-world scenarios, fixing the number of
+turns ensures consistent inference costs across different team settings in our experiments. Therefore,
+we leave the discussion of adaptive turn numbers to
+the ablation study (See Appx. D.3.2). The prompt
+for agent i during the topic discussion is:
+Qk,i = ⟨Qteam , Qtopic ,
+
+k−1
+[
+t=1
+
+(Dt ),
+
+i−1
+[
+
+(Rk,j )⟩, (1)
+
+j=0
+
+where Qteam denotes the description of the current team members, Qtopic represents the task
+description for the topic discussion, Rk,j is the
+response of agent j at turn k, and (Dt ) is the
+team leader’s summary of dialogues from turn t,
+where Dt = {Rt,0 , Rt,1 , . . . , Rt,n }. Given the
+prompt Qk,i , each scientist agent generates a response Rk,i , sampled from a probability distribution Rk,i ∼ Psi (·|Qk,i ). Since agents can use RAG
+to access the author knowledge bank during discussions, they may seek advice from scientists who
+are relevant to the topic but not part of the team.
+In such cases, we initialize a new agent with the
+mentioned scientist’s profile and include their responses in the discussion (intra-team discussion).
+
+However, to maintain the fixed team size, this agent
+is not added to the team. This process is termed the
+“Invitation Mechanism” and is also applied in subsequent steps, with its effectiveness demonstrated
+in Appx. D.2. An example scenario is shown
+in Appx. I.2.2. After K turns of discussion, the
+team leader generates the final research topic Rtopic
+when the team reaches a consensus (otherwise the
+discussion is terminated and restarted), based on
+K−1
+n
+S
+S
+the content: ⟨Qtopic ,
+(Dt ),
+(RK,j )⟩. At last,
+t=1
+
+j=0
+
+each scientist will be asked if they are interested in
+the topic. If not, they may leave the team; otherwise, they can stay and continue future discussions.
+Idea Generation. Third, the team is tasked with
+proposing several potential ideas. To align with
+genuine research workflows and mitigate LLM illusions (Huang et al., 2023), each agent is required
+to generate a comprehensive response that includes
+three key components: (1) a description of the
+idea, (2) a specific experimental plan, and (3) a
+self-assessment covering metrics such as novelty,
+feasibility, and clarity, representing the agent’s confidence (See Appx. Fig. 20).
+At the start of the idea generation process,
+when no ideas have yet been proposed, the
+agent is provided with references by searching Bpast using the topic Rtopic , denoted as
+Bpast (Rtopic ). The first prompt is defined as:
+Q1,0 = ⟨Qidea , Rtopic , Bpast (Rtopic )⟩, where
+Qidea represents the task description.
+Inspired by the concept of gradually expanding
+an archive of ideas (Zhang et al., 2024; Lu et al.,
+2024), when a scientist si at turn k receives an
+existing idea from the previous response Rk,i−1 ,
+we retain the previously generated ideas along with
+their corresponding references from Bpast . These
+are passed to the next agent, who can either refine
+the existing idea or propose a new one, depending
+on its choice. The prompt Qk,i is represented as:
+⟨Qidea , Rtopic , Bpast (Rk,i−1 ),
+
+k−1
+[
+t=1
+
+(Dt ),
+
+i−1
+[
+
+(Rk,j )⟩.
+
+j=0
+
+(2)
+Afterwards, the response of Si at turn k can be
+represented as Rk,i ∼ Psi (·|Qk,i ). After K turns
+of discussion, we retain the three ideas with the
+highest confidence and store them in the idea list I.
+Novelty Assessment. To enhance the quality of
+ideas and mitigate agent overconfidence, we introduce an idea novelty assessment, enabling agents
+to compare each idea with related papers from
+
+Bpast and vote for the idea they consider most
+novel. Given the idea list I, agents search for related papers using each idea’s description to determine whether it significantly overlaps with existing
+works. To simulate a blind review process, no dialogue memory is included in the prompt. The
+prompt for si at turn k is defined as:
+Qk,i = ⟨Qcheck ,
+
+3
+[
+
+(Ij , Bpast (Ij )⟩,
+
+(3)
+
+j=1
+
+where Ij is the j-th idea in I. Following chain-ofthought process, the response Rk,i ∼ Psi (·|Qk,i )
+includes the scientist’s preferred idea and the reasoning behind their choice. The idea receiving
+the highest votes is then selected as the final idea,
+Ridea , for abstract generation. The effectiveness of
+novelty assessment is discussed in Appx. D.2.
+Abstract Generation. Lastly, the team is required to produce a comprehensive abstract that
+includes the following sections: (1) Introduction,
+(2) Objective, (3) Methods, (4) Expected Results,
+and (5) Conclusion (Alexandrov and Hennerici,
+2007). At the start of abstract generation, the
+team leader provides an initial draft based on
+Ridea . The first abstract-generation prompt is:
+Q1,0 = ⟨Qabstract , Ridea ⟩, where Qabstract represents the task description and format requirements.
+When an abstract is provided by the previous response Rk,i−1 , the next scientist’s response should
+include: (1) an evaluation of the prior abstract (evaluation metrics are detailed in Appx. Fig. 23), (2)
+proposed modifications, and (3) the revised abstract
+to enable continuous refinement. The prompt is:
+Qk,i = ⟨Qabstract , Qjudgment , Rk,i−1 ⟩,
+
+(4)
+
+where Qjudgment is the prompt that asks agents to
+evaluate the previous abstract. Dialogue history is
+not included in this prompt since the process is iterative and focuses on refining a single abstract. Including previous versions would make the prompt
+redundant. After K turns of revision, the final abstract is denoted as Rabstract .
+A self-review mechanism is also considered after
+Rabstract is finalized to pre-check its novelty. The
+optimized abstract Rabstract is provided to the team
+leader to assess novelty by comparing it to similar
+papers in Bpast (See Appx. B.1 for more details).
+Because it introduces uncertainty in total inference
+cost, making it difficult to ensure fair experimental
+comparisons, we only discuss the effectiveness of
+this module in the ablation study (See Appx. D.2).
+
+4
+
+Empirical Study
+
+4.1
+
+Experimental Settings
+
+Datasets. We evaluate the performance of V IR S CI
+and baseline methods on two datasets: the AMiner
+Computer Science dataset3 , containing 1,712,433
+authors and 2,092,356 papers from 1948 to 2014,
+and the Open Academic Graph 3.14 , comprising
+35,774,510 authors and 130,710,733 papers as of
+2023. For quality assurance, we applied filtering
+strategies, reducing the Computer Science dataset
+to 156 authors and 178,197 papers, and the Open
+Academic Graph to 3,169 authors and 201,131 papers. Additional dataset details and filtering strategies are provided in Appx. C.
+Evaluation Metrics. In this paper, we adopt a
+more objective approach by using three common
+metrics that align with our intuition, as no single
+metric fully captures the novelty of scientific outputs: (1) Historical Dissimilarity (HD): The average Euclidean distance between the generated
+abstract embedding and embeddings of the 5 most
+similar abstracts in Bpast (Shao et al., 2020; Zhou
+et al., 2024). A larger distance indicates greater
+dissimilarity from existing papers, suggesting a
+higher likelihood of novelty. (2) Contemporary
+Dissimilarity (CD): The average Euclidean distance
+between the generated abstract embedding and embeddings of the top 5 most similar abstracts in Bcon .
+A smaller distance indicates greater similarity to
+newer papers, also suggesting a higher likelihood
+of novelty. (3) Contemporary Impact (CI): The
+average citation count of the top 5 most similar
+abstracts in Bcon (Yang et al., 2022). A higher citation count suggests that the generated abstract
+is more likely to have a higher impact. To ensure comparability, we normalize each calculated
+metric using the mean value taken over all papers
+published in the same year as the chosen similar
+abstract in the corresponding database, with normalization defined as the metric divided by the
+mean value (AlShebli et al., 2018).
+Since novelty is difficult to measure directly, we
+introduce a proxy metric to account for the three
+indicators: (4) Overall Novelty (ON). It is natural
+to assume that ON is positively related to both HD
+and CI and negatively related to CD, calculated
+as ON = (HD × CI)/CD. Mathematically, the
+expected value of ON is proportional to the novelty.
+3
+
+https://www.aminer.cn/aminernetwork
+https://open.aminer.cn/open/article?id=65bf0
+53091c938e5025a31e2
+4
+
+

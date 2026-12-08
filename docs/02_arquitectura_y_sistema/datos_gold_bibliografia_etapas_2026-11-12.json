@@ -1,0 +1,733 @@
+{
+  "schema_version": 2,
+  "annotation_method": "Anotación manual de un revisor contrastada con texto físico extraído y páginas PDF renderizadas; sin doble anotación independiente. ARIA y UDEP son listas completas. CogWriter es una muestra manual de diez citas completas en páginas/columnas físicas indicadas. LOC1 UCV es un holdout no usado para ajustar reglas; contiene seis citas de la página física 39. Los campos son gold; el texto bruto de los motores no se equipara a verdad.",
+  "documents": [
+    {
+      "id": "aria_2025",
+      "path": "docs/antecedentes_descargados/INT1_ARIA_Multi_LLM_Framework_2025.pdf",
+      "physical_pages": 34,
+      "cover_page": 1,
+      "title": "Accelerating Scientific Research Through a Multi-LLM Framework",
+      "authors": [
+        "Joaquin Ramirez-Medina",
+        "Mohammadmehdi Ataei",
+        "Alidad Amirfazli"
+      ],
+      "references": [
+        {
+          "title": "Scopus 1900-2020: Growth in articles, abstracts, countries, fields, and journals",
+          "lead_author": "Thelwall",
+          "year": "2022",
+          "doi": null,
+          "physical_page": 18,
+          "gold_id": "aria_2025-001"
+        },
+        {
+          "title": "GPT-3: Its nature, scope, limits, and consequences",
+          "lead_author": "Floridi",
+          "year": "2020",
+          "doi": null,
+          "physical_page": 18,
+          "gold_id": "aria_2025-002"
+        },
+        {
+          "title": "Language models are few-shot learners",
+          "lead_author": "Brown",
+          "year": "2020",
+          "doi": null,
+          "physical_page": 18,
+          "gold_id": "aria_2025-003"
+        },
+        {
+          "title": "In-depth analysis of ChatGPT: Jack of all trades, master of none",
+          "lead_author": "Kocoń",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 18,
+          "gold_id": "aria_2025-004"
+        },
+        {
+          "title": null,
+          "lead_author": "Rein",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 18,
+          "anchor": "2311.12022",
+          "gold_id": "aria_2025-005"
+        },
+        {
+          "title": null,
+          "lead_author": "Dong",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 18,
+          "anchor": "2024 Conference on Empirical Methods in Natural Language Processing",
+          "gold_id": "aria_2025-006"
+        },
+        {
+          "title": null,
+          "lead_author": "Wei",
+          "year": "2022",
+          "doi": null,
+          "physical_page": 18,
+          "anchor": "gEZrGCozdqR",
+          "gold_id": "aria_2025-007"
+        },
+        {
+          "title": null,
+          "lead_author": "Saab",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 18,
+          "anchor": "2404.18416",
+          "gold_id": "aria_2025-008"
+        },
+        {
+          "title": "Retrieval-augmented generation for knowledge-intensive nlp tasks",
+          "lead_author": "Lewis",
+          "year": "2020",
+          "doi": null,
+          "physical_page": 18,
+          "gold_id": "aria_2025-009"
+        },
+        {
+          "title": "Our next-generation model: Gemini 1.5",
+          "lead_author": "Google",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-010"
+        },
+        {
+          "title": null,
+          "lead_author": "Gao",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 19,
+          "anchor": "2312.10997",
+          "gold_id": "aria_2025-011"
+        },
+        {
+          "title": "Application of Large Language Models (LLMs) for Software Vulnerability Detection",
+          "lead_author": "Omar",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-012"
+        },
+        {
+          "title": "Knowledge sharing in manufacturing using LLM-powered tools: user study and model benchmarking",
+          "lead_author": "Kernan Freire",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-013"
+        },
+        {
+          "title": "Fine-tuning GPT-3 for legal rule classification",
+          "lead_author": "Liga",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-014"
+        },
+        {
+          "title": "Palmyra-Med: Instruction-Based Fine-Tuning of LLMs Enhancing Medical Domain Performance",
+          "lead_author": "Kamble",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-015"
+        },
+        {
+          "title": "Can ChatGPT write a good boolean query for systematic review literature search?",
+          "lead_author": "Wang",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-016"
+        },
+        {
+          "title": "Harnessing the power of ChatGPT for automating systematic review process: Methodology, case study, limitations, and future directions",
+          "lead_author": "Alshami",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-017"
+        },
+        {
+          "title": "Dynamic prompt-based virtual assistant framework for BIM information search",
+          "lead_author": "Zheng",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-018"
+        },
+        {
+          "title": null,
+          "lead_author": "Chang",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "anchor": "IY7M6sqCxq",
+          "gold_id": "aria_2025-019"
+        },
+        {
+          "title": "Autonomous chemical research with large language models",
+          "lead_author": "Boiko",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 19,
+          "gold_id": "aria_2025-020"
+        }
+      ],
+      "section_start_page": 18,
+      "gold_scope": "EXHAUSTIVE_MANUAL_REFERENCE_LIST",
+      "section_pages": {
+        "first": 18,
+        "last": 19
+      }
+    },
+    {
+      "id": "udep_2025",
+      "path": "docs/antecedentes_descargados/LOC3_UDEP_Piura_Repositorio_Digital_Proyectos_2025.pdf",
+      "physical_pages": 54,
+      "cover_page": 1,
+      "title": "Diseño, desarrollo e implementación de un repositorio digital de lecciones aprendidas para la asignatura de proyectos en la Universidad de Piura",
+      "authors": [
+        "Diego Ignacio Cáceres Saldaña",
+        "Carlo Ricardo Osores Salgado"
+      ],
+      "references": [
+        {
+          "title": "A Comparative Review of Microservices and Monolithic Architectures",
+          "lead_author": "Al-Debagy",
+          "year": "2018",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-001"
+        },
+        {
+          "title": "Software engineering meets systems engineering: Conceptual modeling applied to engineering operations",
+          "lead_author": "Al-Fedaghi",
+          "year": "2021",
+          "doi": "10.22937/IJCSNS.2021.21.10.47",
+          "physical_page": 51,
+          "gold_id": "udep_2025-002"
+        },
+        {
+          "title": "Modelo para implantar la gestión del conocimiento en instituciones de educación superior: caso la Facultad de Ingeniería de la Universidad de Piura",
+          "lead_author": "Alvarado Pérez",
+          "year": "2015",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-003"
+        },
+        {
+          "title": "Manifesto for Agile Software Development",
+          "lead_author": "Beck",
+          "year": "2001",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-004"
+        },
+        {
+          "title": "Disengagement, engagement and digital skills in technology-enhanced learning",
+          "lead_author": "Bergdahl",
+          "year": "2020",
+          "doi": "10.1007/s10639-019-09998-w",
+          "physical_page": 51,
+          "gold_id": "udep_2025-005"
+        },
+        {
+          "title": "The Importance of Knowledge Management in Higher Education",
+          "lead_author": "Bloomfire",
+          "year": "2021",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-006"
+        },
+        {
+          "title": "The Second Machine Age: Work, Progress, and Prosperity in a Time of Brilliant Technologies",
+          "lead_author": "Brynjolfsson",
+          "year": "2014",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-007"
+        },
+        {
+          "title": "Exploring Web Technologies: A Comprehensive Study on Apache Web Server, AJAX, Cookies, HTTP Sessions, and Web Development Languages",
+          "lead_author": "Chaw",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-008"
+        },
+        {
+          "title": "Working Knowledge: How Organizations Manage What They Know",
+          "lead_author": "Davenport",
+          "year": "1998",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-009"
+        },
+        {
+          "title": "Web Back-End Development Technologies",
+          "lead_author": "Deshmukh",
+          "year": "2025",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-010"
+        },
+        {
+          "title": "Microservices: Yesterday, Today, and Tomorrow",
+          "lead_author": "Dragoni",
+          "year": "2017",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-011"
+        },
+        {
+          "title": "Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation",
+          "lead_author": "Farley",
+          "year": "2010",
+          "doi": null,
+          "physical_page": 51,
+          "gold_id": "udep_2025-012"
+        },
+        {
+          "title": "Systematic Literature Review of E-Learning Capabilities to Enhance Organizational Learning",
+          "lead_author": "Giannakos",
+          "year": "2022",
+          "doi": "10.1007/s10796-020-10097-2",
+          "physical_page": 52,
+          "gold_id": "udep_2025-013"
+        },
+        {
+          "title": "The Information: A History, a Theory, a Flood",
+          "lead_author": "Gleick",
+          "year": "2011",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-014"
+        },
+        {
+          "title": "Diseño de repositorio digital de lecciones aprendidas como herramienta de gestión del conocimiento caso de estudio asignatura de proyectos",
+          "lead_author": "Guerrero Chanduví",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-015"
+        },
+        {
+          "title": "Beyond the Script: Elevating Software Product Quality with Structured Ad-Hoc / Exploratory Testing - A Case Study",
+          "lead_author": "Gupta",
+          "year": "2020",
+          "doi": "10.21275/SR24608152029",
+          "physical_page": 52,
+          "gold_id": "udep_2025-016"
+        },
+        {
+          "title": "Ruby on Rails Tutorial: Learn Web Development with Rails",
+          "lead_author": "Hartl",
+          "year": "2016",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-017"
+        },
+        {
+          "title": "A Systematic Mapping Study on Scrum and Kanban in Software Development",
+          "lead_author": "Hossain",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-018"
+        },
+        {
+          "title": "What is Django?",
+          "lead_author": "IBM",
+          "year": "2021",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-019"
+        },
+        {
+          "title": "Modern Web Development using CSS & HTML",
+          "lead_author": "Jain",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-020"
+        },
+        {
+          "title": "Diseño de un repositorio digital para el reúso del conocimiento de lecciones aprendidas: caso de estudio en la Universidad de Piura con los estudiantes de la asignatura de Proyectos",
+          "lead_author": "Jaramillo Cordova",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-021"
+        },
+        {
+          "title": "Learning from Lessons Learned: Project Management Research Program",
+          "lead_author": "Jugdev",
+          "year": "2012",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-022"
+        },
+        {
+          "title": "Comprehensive evaluation of the use of technology in education – validation with a cohort of global open online learners",
+          "lead_author": "Lai",
+          "year": "2022",
+          "doi": "10.1007/s10639-022-10986-w",
+          "physical_page": 52,
+          "gold_id": "udep_2025-023"
+        },
+        {
+          "title": "Laravel 12.x Documentation",
+          "lead_author": "Lavarel",
+          "year": "2025",
+          "doi": null,
+          "physical_page": 52,
+          "gold_id": "udep_2025-024"
+        },
+        {
+          "title": "VR let my creativity out: Youth creating with immersive learning technologies",
+          "lead_author": "MacDowell",
+          "year": "2023",
+          "doi": "10.62608/2831-3550.1012",
+          "physical_page": 53,
+          "gold_id": "udep_2025-025"
+        },
+        {
+          "title": "Agile! The Good, the Hype and the Ugly",
+          "lead_author": "Meyer",
+          "year": "2014",
+          "doi": "10.1007/978-3-319-05155-0",
+          "physical_page": 53,
+          "gold_id": "udep_2025-026"
+        },
+        {
+          "title": "A Comparative Study of Different Software Development Life Cycle Models in Different Scenarios",
+          "lead_author": "Mishra",
+          "year": "2013",
+          "doi": null,
+          "physical_page": 53,
+          "gold_id": "udep_2025-027"
+        },
+        {
+          "title": "The Knowledge-Creating Company: How Japanese Companies Create the Dynamics of Innovation",
+          "lead_author": "Nonaka",
+          "year": "1995",
+          "doi": null,
+          "physical_page": 53,
+          "gold_id": "udep_2025-028"
+        },
+        {
+          "title": "Knowledge Management System by applying Knowledge Creating Company: Transforming Tacit to Explicit Knowledge",
+          "lead_author": "Nupap",
+          "year": "2022",
+          "doi": "10.1109/ECTIDAMTNCON53731.2022.9720388",
+          "physical_page": 53,
+          "gold_id": "udep_2025-029"
+        },
+        {
+          "title": "Why Use Ruby on Rails for Your Product",
+          "lead_author": "Railsware",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 53,
+          "gold_id": "udep_2025-030"
+        },
+        {
+          "title": "Learner satisfaction, engagement and performances in an online module: Implications for institutional e-learning policy",
+          "lead_author": "Rajabalee",
+          "year": "2021",
+          "doi": "10.1007/s10639-020-10375-1",
+          "physical_page": 53,
+          "gold_id": "udep_2025-031"
+        },
+        {
+          "title": "Repositories of Open Educational Resources: An Assessment of Reuse and Educational Aspects",
+          "lead_author": "Santos-Hermosa",
+          "year": "2017",
+          "doi": "10.19173/irrodl.v18i5.3063",
+          "physical_page": 53,
+          "gold_id": "udep_2025-032"
+        },
+        {
+          "title": "Development of a web platform for software installation",
+          "lead_author": "Shvachych",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 53,
+          "gold_id": "udep_2025-033"
+        },
+        {
+          "title": "Ruby on Rails: Why It Remains a Leader in Web Development",
+          "lead_author": "SoluteLabs",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 53,
+          "gold_id": "udep_2025-034"
+        },
+        {
+          "title": "Software Engineering 10th Edición",
+          "lead_author": "Sommerville",
+          "year": "2016",
+          "doi": null,
+          "physical_page": 53,
+          "gold_id": "udep_2025-035"
+        },
+        {
+          "title": "Synthesis of digital knowledge engineering repository management system",
+          "lead_author": "Thanachawengsakul",
+          "year": "2019",
+          "doi": "10.17706/ijeeee.2019.9.4.348-356",
+          "physical_page": 53,
+          "gold_id": "udep_2025-036"
+        },
+        {
+          "title": "A Comparative Analysis of Nginx and Apache Web Servers: Performance, Scalability, and Features",
+          "lead_author": "Tiwari",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 54,
+          "gold_id": "udep_2025-037"
+        },
+        {
+          "title": "Learning by Experience in the Project-Bases Organization",
+          "lead_author": "Turner",
+          "year": "2000",
+          "doi": null,
+          "physical_page": 54,
+          "gold_id": "udep_2025-038"
+        },
+        {
+          "title": "Promoting Student Engagement in Online Education: Online Learning Experiences of Dutch University Students",
+          "lead_author": "Vermeulen",
+          "year": "2024",
+          "doi": "10.1007/s10758-023-09704-3",
+          "physical_page": 54,
+          "gold_id": "udep_2025-039"
+        },
+        {
+          "title": "Knowledge Management: Historical and Cross-Disciplinary Themes",
+          "lead_author": "Wallace",
+          "year": "2007",
+          "doi": null,
+          "physical_page": 54,
+          "gold_id": "udep_2025-040"
+        },
+        {
+          "title": "The Importance of a Knowledge Sharing Culture",
+          "lead_author": "Whatfix",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 54,
+          "gold_id": "udep_2025-041"
+        },
+        {
+          "title": "MySQL: Database Design for Performance and Scalability",
+          "lead_author": "Yadav",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 54,
+          "gold_id": "udep_2025-042"
+        },
+        {
+          "title": "Methods and Technologies for Supporting Knowledge Sharing within Learning Communities: A Systematic Literature Review",
+          "lead_author": "Zamiri",
+          "year": "2024",
+          "doi": "10.3390/admsci14010017",
+          "physical_page": 54,
+          "gold_id": "udep_2025-043"
+        }
+      ],
+      "section_start_page": 51,
+      "gold_scope": "EXHAUSTIVE_MANUAL_REFERENCE_LIST",
+      "section_pages": {
+        "first": 51,
+        "last": 54
+      }
+    },
+    {
+      "id": "cogwriter_2025",
+      "path": "docs/antecedentes_descargados/INT3_CogWriter_Cognitive_Writing_2025.pdf",
+      "physical_pages": 13,
+      "cover_page": 1,
+      "section_start_page": 9,
+      "section_pages": {
+        "first": 9,
+        "last": 12
+      },
+      "gold_scope": "MANUAL_STRATIFIED_SAMPLE",
+      "provenance": "real_preprint_academico_dos_columnas",
+      "references": [
+        {
+          "title": "Gpt-4 technical report",
+          "lead_author": "Achiam",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 9,
+          "physical_column": "right",
+          "citation_text": "Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, et al. 2023. Gpt-4 technical report. arXiv preprint arXiv:2303.08774.",
+          "gold_id": "cog-01"
+        },
+        {
+          "title": "Collective critics for creative story generation",
+          "lead_author": "Bae",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 9,
+          "physical_column": "right",
+          "citation_text": "Minwook Bae and Hyounghun Kim. 2024. Collective critics for creative story generation. In Proc. of EMNLP, pages 18784–18819.",
+          "gold_id": "cog-02"
+        },
+        {
+          "title": "Longwriter: Unleashing 10,000+ word generation from long context llms",
+          "lead_author": "Bai",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 9,
+          "physical_column": "right",
+          "citation_text": "Yushi Bai, Jiajie Zhang, Xin Lv, Linzhi Zheng, Siqi Zhu, Lei Hou, Yuxiao Dong, Jie Tang, and Juanzi Li. 2024. Longwriter: Unleashing 10,000+ word generation from long context llms. Preprint, arXiv:2408.07055.",
+          "gold_id": "cog-03"
+        },
+        {
+          "title": "The psychology of written composition",
+          "lead_author": "Bereiter",
+          "year": "2013",
+          "doi": null,
+          "physical_page": 9,
+          "physical_column": "right",
+          "citation_text": "Carl Bereiter and Marlene Scardamalia. 2013. The psychology of written composition. Routledge.",
+          "gold_id": "cog-04"
+        },
+        {
+          "title": "Large language model based multi-agents: A survey of progress and challenges",
+          "lead_author": "Guo",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 10,
+          "physical_column": "left",
+          "citation_text": "Taicheng Guo, Xiuying Chen, Yaqi Wang, Ruidi Chang, Shichao Pei, Nitesh V Chawla, Olaf Wiest, and Xiangliang Zhang. 2024. Large language model based multi-agents: A survey of progress and challenges. Proc. of IJCAI.",
+          "gold_id": "cog-05"
+        },
+        {
+          "title": "Identifying the organization of writing processes",
+          "lead_author": "Hayes",
+          "year": "2016",
+          "doi": null,
+          "physical_page": 10,
+          "physical_column": "left",
+          "citation_text": "John R Hayes and Linda S Flower. 2016. Identifying the organization of writing processes. In Cognitive processes in writing, pages 3–30. Routledge.",
+          "gold_id": "cog-06"
+        },
+        {
+          "title": "QASA: Advanced question answering on scientific articles",
+          "lead_author": "Lee",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 10,
+          "physical_column": "right",
+          "citation_text": "Yoonjoo Lee, Kyungjae Lee, Sunghyun Park, Dasol Hwang, Jaehyeon Kim, Hong-In Lee, and Moontae Lee. 2023. QASA: Advanced question answering on scientific articles. In Proc. of ICML, pages 19036–19052.",
+          "gold_id": "cog-07"
+        },
+        {
+          "title": "Two heads are better than one: A multi-agent system has the potential to improve scientific idea generation",
+          "lead_author": "Su",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 11,
+          "physical_column": "right",
+          "citation_text": "Haoyang Su, Renqi Chen, Shixiang Tang, Xinzhe Zheng, Jingzhe Li, Zhenfei Yin, Wanli Ouyang, and Nanqing Dong. 2024. Two heads are better than one: A multi-agent system has the potential to improve scientific idea generation. Preprint, arXiv:2410.09403.",
+          "gold_id": "cog-08"
+        },
+        {
+          "title": "DOC: Improving long story coherence with detailed outline control",
+          "lead_author": "Yang",
+          "year": "2023",
+          "doi": null,
+          "physical_page": 12,
+          "physical_column": "left",
+          "citation_text": "Kevin Yang, Dan Klein, Nanyun Peng, and Yuandong Tian. 2023. DOC: Improving long story coherence with detailed outline control. In Proc. of ACL, pages 3378–3465.",
+          "gold_id": "cog-09"
+        },
+        {
+          "title": "Llm-based multi-agent poetry generation in non-cooperative environments",
+          "lead_author": "Zhang",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 12,
+          "physical_column": "left",
+          "citation_text": "Ran Zhang and Steffen Eger. 2024. Llm-based multi-agent poetry generation in non-cooperative environments. Preprint, arXiv:2409.03659.",
+          "gold_id": "cog-10"
+        }
+      ]
+    },
+    {
+      "id": "loc1_ucv_2024_holdout",
+      "path": "docs/antecedentes_descargados/LOC1_UCV_Piura_Sistema_Web_Ingenieria_2024.pdf",
+      "physical_pages": 96,
+      "cover_page": 1,
+      "section_start_page": 39,
+      "section_pages": {
+        "first": 39,
+        "last": 39
+      },
+      "gold_scope": "HELD_OUT_MANUAL_SAMPLE",
+      "provenance": "real_tesis_repositorio_holdout_espanol",
+      "references": [
+        {
+          "title": "Critical features for face recognition",
+          "lead_author": "Abudarham",
+          "year": "2019",
+          "doi": "10.1016/J.COGNITION.2018.09.002",
+          "physical_page": 39,
+          "gold_id": "loc1-01"
+        },
+        {
+          "title": "Consideraciones teóricas y éticas del reconocimiento facial de las emociones en contexto de pandemia",
+          "lead_author": "Almonacid",
+          "year": "2020",
+          "doi": null,
+          "physical_page": 39,
+          "gold_id": "loc1-02"
+        },
+        {
+          "title": "Real time facial expression recognition app development on mobile phones",
+          "lead_author": "Alshamsi",
+          "year": "2016",
+          "doi": "10.1109/FSKD.2016.7603442",
+          "physical_page": 39,
+          "gold_id": "loc1-03"
+        },
+        {
+          "title": "¿Qué es Amazon Rekognition?",
+          "lead_author": "Amazon Web Services",
+          "year": "2024",
+          "doi": null,
+          "physical_page": 39,
+          "gold_id": "loc1-04"
+        },
+        {
+          "title": "El reconocimiento facial como instrumento de investigación y prevención del delito",
+          "lead_author": "Antón",
+          "year": "2022",
+          "doi": "10.17979/afdudc.2022.26.0.9145",
+          "physical_page": 39,
+          "gold_id": "loc1-05"
+        },
+        {
+          "title": "El protocolo de investigación III: la población de estudio",
+          "lead_author": "Arias-Gómez",
+          "year": "2016",
+          "doi": "10.29262/ram.v63i2.181",
+          "physical_page": 39,
+          "gold_id": "loc1-06"
+        }
+      ]
+    }
+  ]
+}

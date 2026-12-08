@@ -1,0 +1,9 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=TB; labelloc=t; label="Diagrama de paquetes — módulos del producto"; node [shape=folder]; web [label="Frontend web
+(auth, projects, workflow, editor, library, advisor, support)"]; api [label="Backend API
+(auth, projects, chapters, sources, review, integration)"]; domain [label="Dominio
+(models, services, validators, policies)"]; data [label="Persistencia
+PostgreSQL + archivos locales"]; workers [label="Jobs y workers
+documentos, búsqueda, IA"]; mcp [label="Servidor MCP
+herramientas autorizadas"]; connector [label="Conectores BYOA
+CLIs/runtime del usuario"]; ext [label="Servicios externos opcionales
+OpenAlex, ALICIA, Zotero, OCR/GROBID"]; web->api; api->domain; domain->data; api->workers; workers->data; connector->api; connector->mcp; mcp->api; workers->ext; }

@@ -1,0 +1,25 @@
+# Isolated, non-product dependencies for the bibliography extractor comparison.
+# GPL/LGPL packages are installed only in a temporary experiment environment.
+babel==2.18.0
+certifi==2026.10.23
+cffi==2.1.1
+charset-normalizer==3.5.2
+cryptography==50.0.2
+idna==3.20
+inspire-utils==3.0.70
+isbnlib==3.10.14
+lxml==6.1.3
+nameparser==1.1.3
+pdfminer.six==20260107
+pdfplumber==0.11.10
+Pillow==13.0.0
+pycparser==3.12
+pypdf==6.21.4
+pypdfium2==5.15.2
+python-dateutil==2.9.0.post0
+python-magic==0.4.27
+refextract==1.1.7
+requests==2.34.2
+six==1.17.0
+Unidecode==1.4.0
+urllib3==2.8.0

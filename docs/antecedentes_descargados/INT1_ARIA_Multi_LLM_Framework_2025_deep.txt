@@ -1,0 +1,424 @@
+Accelerating Scientific Research Through a Multi-LLM Framework
+Joaquin Ramirez-Medina1, Mohammadmehdi Ataei2, Alidad Amirfazli1*
+1
+
+Department of Mechanical Engineering, York University, Toronto, ON M3J 1P3, Canada
+
+2
+
+Autodesk Research, Toronto, ON M5G 1M1, Canada
+*Corresponding author: Email: alidad2@yorku.ca
+Abstract
+The exponential growth of academic publications poses challenges for the research process,
+such as literature review and procedural planning. Large Language Models (LLMs) have
+emerged as powerful AI tools, especially when combined with additional tools and
+resources. Recent LLM-powered frameworks offer promising solutions for handling
+complex domain-specific tasks, yet their domain-specific implementation limits broader
+applicability. This highlights the need for LLM-integrated systems that can assist in crossdisciplinary tasks, such as streamlining the research process across science and engineering
+disciplines. To address this need, we introduce Artificial Research Innovator Assistant
+(ARIA), a four-agent, multi-LLM framework. By emulating a team of expert assistants,
+ARIA systematically replicates the human research workflow to autonomously search,
+retrieve, and filter hundreds of papers, subsequently synthesizing relevant literature into
+actionable research procedures. In a case study on dropwise condensation enhancement,
+ARIA demonstrates its capability to streamline research tasks within an hour, maintaining
+user oversight during execution and ultimately liberating researchers from time-intensive
+tasks.
+
+Introduction
+Scientific research typically begins with a comprehensive review of existing literature, a
+process essential for identifying foundational theories, tracking the latest developments in
+the field, and pinpointing gaps in knowledge. Although indispensable, this process is often
+slow and methodical, made more challenging by the worldwide surge in academic
+publications, with global science and engineering article outputs reaching 3.3 million in
+2022 (1). This explosive growth compounds an already challenging research process,
+particularly the literature review stage, leading to more complex and time-consuming
+activities for searching, retrieving, and screening relevant work. Researchers, especially
+those exploring unfamiliar domains, must therefore seek better ways to navigate this large,
+rapidly expanding volume of publications.
+Large Language Models (LLMs) offer a potential solution to these challenges. LLMs are
+able to distill and interpret vast information, providing a more accessible output to users (2,
+3). Such capabilities are especially evident in Generative Pre-Trained Transformer (GPT)
+models, a type of LLM powering, e.g., ChatGPT, where users can engage in detailed,
+contextually relevant conversations on general knowledge (4).
+
+Page 1 of 34
+
+LLMs excel at general knowledge, which is stored in their model weights, shown by their
+performance in benchmarks such as General-Purpose Question Answering (GPQA) (5).
+GPQA is a benchmark task where models are evaluated on their ability to answer a broad
+range of graduate-level general questions written by experts in physics, biology, and
+chemistry.
+Yet, these models falter when applied to niche or specialized domains. The primary reason
+is in the relative scarcity of specialized data in the training datasets, which mostly general
+content rather than highly technical or domain-specific material needed in research. This
+creates a gap in the general-purpose LLM's ability to precisely understand or generate
+content involving specialized terminology or concepts that are not frequently represented in
+the training data.
+The challenges associated with using LLMs for specialized tasks have spurred the
+development of various techniques, including in-context learning (ICL), fine-tuning (FT),
+and retrieval-augmented generation (RAG). These techniques are designed to not only better
+equip LLMs for specific demands, but also to streamline the execution of nuanced, domainspecific tasks.
+ICL relies on custom-designed prompts that supply LLMs with richer context, including
+task objectives, relevant background, terminologies, constraints, etc. Combined with a user
+dialogue, ICL greatly enhances the LLM’s ability to generate user-targeted, precise, and
+informative responses (3, 6). The FT approach, tunes pre-trained LLMs on domain-specific
+datasets to enhance performance on domain-specific tasks, improving their handling of
+complex topics (7). For example, Med-Gemini, built upon Google’s Gemini models, is a
+fine-tuned LLM excelling in medicine-related tasks, including text summarization, and
+research and educational knowledge (8). Finally, the RAG approach combines search and
+retrieval mechanisms with LLMs for fetching relevant data from a database of information,
+allowing access to real-time, domain-specific information to enrich model responses (9).
+RAG systems commonly employ distinct retrieval mechanisms, e.g., keyword-based, vector
+embedding-based retrieval or hybrid, with the latter converting text into numerical vectors
+to capture semantic relationships beyond simple keyword matching.
+Despite the progress made through above techniques there are still limitations. For instance,
+the success of ICL largely depends on the precision and structuring of the manually crafted
+prompts, often requiring substantial prompt engineering. Additionally, their efficacy is still
+constrained by the model's context limit, even with recent advances. Most current models
+now have token limits of over 128k tokens, with some models like Gemini reaching over 2
+million tokens (10). However, LLMs are charged per token, which means that using the full
+context and larger token capacities can become extremely costly.
+FT calls for ample computational resources, an appropriate training data corpus, and access
+to model weights or a fine-tuning API, all of which demand significant financial investment
+and domain expertise. Not only are these resources often hard to obtain, but there is also a
+risk that fine-tuning could produce poor results, due to factors like insufficient training data,
+lossy compression, overfitting, or a mismatch between the fine-tuned model and its intended
+application. These challenges together create a substantial barrier to entry, especially for
+non-experts.
+
+Page 2 of 34
+
+RAG likewise has its own difficulties, including the need for a pre-defined dataset requiring
+frequent maintenance and updates, which may limit adaptability for non-AI exerts. RAG
+frameworks require manual query formulation to access their knowledge base where
+important context can be missed, if queries are not well-designed, similar to the challenges
+in ICL. Moreover, RAG systems require the ability to handle extended contexts, particularly
+when processing long or complex documents that may require integration of multiple
+sources (11).
+These challenges illustrate the broader struggle to ensure LLMs remain current, accurate,
+and convenient for research settings, especially for individuals lacking AI expertise.
+Despite these challenges, LLMs utilizing specialized techniques have recently attracted
+considerable interest across various fields, including cybersecurity (12), manufacturing
+(13), law (14), and medicine (15). These applications leverage LLM capabilities to
+assimilate domain-specific knowledge, improving task precision and accelerating execution
+through tailored model adaptations. Among these applications, a few studies have explored
+the potential of LLMs to enhance systematic review processes for research and streamline
+complex technical tasks. The developed methods in (16) and (17), were tailored to particular
+academic domains and databases, using ChatGPT to generate Boolean search queries for
+systematic reviews. Both studies employed in-context learning through a series of guiding
+prompts to incrementally specialize the LLM on the review topic. While demonstrating the
+potential of in-context learning for nuanced content generation, these studies further
+highlighted the challenges associated with manual prompt crafting and the need for coupling
+LLM-based systems with additional resources and tools.
+LLM-based frameworks introduced in (18), (19), (20), addressed complex technical tasks
+in building information modeling (BIM), chip design, and chemical synthesis, respectively.
+These domain-specific frameworks integrated LLMs within specialized modules
+incorporating additional resources and tools to enable autonomous prompt crafting,
+enhanced information retrieval, and code generation. BIMS-GPT (18) and ChipGPT (19)
+showcased the potential of LLM-based frameworks in reducing processing times and
+manual effort. Coscientist (20) demonstrated the agentic-based orchestration of multiple
+LLMs for streamlined experimental design and execution, utilizing vector embeddings for
+querying hardware documentation. However, these frameworks remained primarily
+accessible to specialists within their respective scientific and engineering domains,
+emphasizing the continuing challenge of developing LLM-based frameworks that can
+support researchers across different domains.
+An urgent need persists for a tool that enhances research and development across various
+scientific and engineering fields, rather than focusing on a single domain. This tool should
+leverage LLM technology to enable quick, informative literature reviews, keeping pace with
+the accelerated growth of literature. Rather than developing a method for a single domain
+and/or academic database, it must provide a means to adapt to any science and engineering
+domain and interface autonomously with multiple academic databases. An important feature
+will be the ability to retrieve literature from these databases to assist users in planning their
+research procedures. Through this, users can gain up-to-date, actionable knowledge to
+inform their research design and methodologies, hence, accelerating the research process.
+In this paper, we propose the Artificial Research Innovator Assistant (ARIA): Literature
+Review & Planning module. To this end, we employ an agent-based framework, employing
+Page 3 of 34
+
+specialized agents to accomplish four major objectives: 1) understanding the user’s research
+question, 2) searching, retrieving, and screening relevant literature based on the user’s
+research project, 3) processing and indexing screened literature into a queryable structure,
+and 4) synthesizing relevant literature into a suggested procedure, providing next steps for
+conducting the project.
+To demonstrate the Literature Review & Experimental Planner module's implementation,
+we select an area within surface engineering that focuses on the enhancement of dropwise
+condensation through electrowetting and shearing airflow techniques. Achieving dropwise
+condensation can significantly improve heat transfer and advance cooling technologies
+across industries, making it an ideal testing ground for the ARIA.
+Results and Discussion
+The results of development is a four-agent, multi-LLM architecture, for ARIA, see Fig. 1.
+When researchers begin a new project, they typically brainstorm a research question, design
+search queries, track down relevant studies, evaluate their importance, store full texts, take
+notes on key concepts, and finally propose a method or procedure based on what they
+
+learned. ARIA performs these tasks, but breaks these steps into specialized agents that work
+together—akin to a team of experts handing off tasks to one another. Instead of a person
+Fig. 1. General architecture of ARIA.
+
+manually scanning for relevant articles, the Retriever Agent performs large-scale searches
+and filters out noise. Rather than flipping through pages of journals to identify critical
+methods, the Processor Agent organizes data to spotlight what matters most. Meanwhile,
+the Conversation Agent emulates a collaborator who asks clarifying questions and
+summarizes findings for easy reference. Finally, the Suggester Agent behaves like a
+seasoned advisor who combines all those pieces into a structured plan—pinpointing the
+novel elements of a study and formulating a procedure that researchers can utilize the lab.
+This automated approach replicates each step a human might follow, only faster and with
+fewer blind spots, ultimately giving researchers more time to explore ideas rather than
+sifting through paperwork.
+We utilize a multi-LLM, agent-based architecture for automated literature review and
+procedure planning, demonstrating the potential of AI-assisted tools for streamlining timePage 4 of 34
+
+consuming research tasks. Through a case study on dropwise condensation, ARIA addresses
+the current challenges associated with the scientific research process, revealing two primary
+contributions to AI-assisted research.
+First, ARIA addresses the literature review bottleneck identified across science and
+engineering through its automated, agent-based workflow. ARIA substantially reduces the
+time needed for critical literature review tasks (e.g., crafting Boolean queries, academic
+database querying, filtering articles for relevance, and in-depth full-text article
+examination). ARIA advances beyond existing LLM-based literature review frameworks in
+three major ways: 1) expanding the user-selected set of database queries, 2) querying three
+database APIs (Application Programming Interfaces) rather than focusing on a single
+academic database like (16) and (17), and 3) screening thousands of articles through a
+developed screening algorithm. Through this framework, ARIA drastically reduces
+literature review times to within an hour, accomplishing tasks that are usually not done or
+require several months.
+Second, ARIA introduces a novel approach to research procedure planning. Rather than
+utilizing a static, pre-defined dataset, ARIA generates a dynamic, tailored dataset for the
+current user. Using the screened literature from previous steps and LlamaIndex tools, we
+create an organized hierarchical index structure that enables a user-targeted, domain specific
+RAG. Through this architecture, ARIA can effectively assimilate relevant technical
+information, allowing autonomous RAG execution without requiring AI expertise or
+manual user intervention. The Suggester Agent LLM then provides clear, step-by-step
+research procedures based on the examined literature. For the current case study, the
+experimental procedure comprised four key elements:
+i.
+
+Specific materials, equipment, and instrumentation requirements
+
+ii.
+
+Broader system setup and connection instructions, followed by detailed
+configuration guidelines for user-selected specifications
+
+iii.
+
+Novel aspects introduced by ARIA within the detailed configuration
+instructions
+
+iv.
+
+Data analysis and characterization steps
+
+The following sections provide further details of each agent's functionality and their results
+through ARIA's workflow execution, demonstrating its application through the case study
+of dropwise condensation.
+
+User Research Focus Elicitation and ARIA-Generated Perspective
+Establishing a clear understanding of the user's research focus sets the stage for the ARIA
+execution sequence, as explained here.
+The Conversation Agent provides the user a broader perspective of the user’s research focus,
+first for confirmation by the user before diving into specific technical details. Similar to (16)
+and (17), the user articulates their research focus with increasing specificity to the LLMbased system through user-LLM dialogue chaining. While previous approaches used
+ChatGPT and its interface, ARIA's Conversation Agent serves as the user-AI interface,
+allowing user inputs to be utilized throughout its multi-agent system. This provides ARIA
+with a focused research context for better understanding the objectives and key areas of
+Page 5 of 34
+
+inquiry before taking next steps. For the current case study, Fig. 2 (A-C) illustrates the
+refinement of a user's research focus from an initial broad topic to specific technical
+components.
+
+Fig. 2. User research focus definition and crafted analysis for the case study. (A) General research topic input. (B)
+Research objectives input, demonstrating how to articulate specific goals. (C) Research aspects of interest, illustrating the
+breakdown of technical components. This framework guides researchers in progressively refining their research focus
+from broad topic to specific technical elements. (D) Resultant generated analysis enriching the initial research focus,
+illustrating the fundamental principles within the first six paragraphs, and the key interconnections within the final
+paragraph.
+
+Page 6 of 34
+
+The final response in Fig. 2D is generated by systematic analysis of two key elements:
+fundamental principles and aspect interconnections. For the fundamental principles, the
+LLM identifies the underlying key concepts and provides concise definitions on each.
+Additionally, the LLM explores how these aspects interact to influence outcomes and
+accomplish the overarching objectives.
+If unsatisfied, the user can input missed aspects or request a new analysis. Any additional
+aspects the user wishes to investigate are incorporated into the newly crafted analysis.
+Figure S1 of the Supplementary Materials visualizes the execution sequence for the first
+Conversation Agent function for crafting this analysis, and to re-generate the analysis, if
+desired. Our strategy leverages the LLM's inherent capabilities through guided in-context
+learning prompts, rather than modifying its internal weights or architecture. Figure S2,
+details how the Conversation Agent LLM is programmed via in-context learning instruction.
+Database suitable queries are developed through a systematic process that begins with
+formulating search phrases in natural language. This preliminary creation of phrases ensures
+a consistent natural language foundation before applying database-specific Boolean
+operators and syntax structures.
+For the current case study, Fig. 3A displays the Conversation Agent-crafted search phrases.
+If the generated phrases spark new interests, users can input custom phrases, which are then
+appended to the list of previously selected phrases, as depicted in Fig. 3B.
+To craft the targeted phrases, the Conversation Agent LLM is instructed to take a “bottomup” approach. In this approach, keyword units – i.e., the building blocks for phrase
+construction– are discovered by the LLM and systematically organized into three thematic
+categories:
+•
+
+•
+•
+
+Method Theme: Encompasses core mechanisms, techniques, or approaches used to
+investigate or manipulate the subject of study (e.g., measurement techniques,
+analytical procedures, experimental protocols, computational approaches, processing
+techniques).
+System Theme: Comprises key elements, materials, or parameters being studied or
+controlled (e.g., materials, components, parameters, variables, structures,
+configurations, conditions).
+Target Theme: Includes intended outcomes or applications being pursued (e.g.,
+applications, functions, outcomes, performance metrics, desired properties).
+
+See fig. S3 for a depiction of how the LLM conducts the bottom-up approach through
+ICL.
+
+Page 7 of 34
+
+Fig. 3. Conversation Agent crafted search phrase for the case study. (A) Displays the LLM crafted search phrases for
+the case study, with the user selected phrases in blue. (B) Shows the final user selected search phrases with the custom
+user input search phrase (red) appended to the original phrase list.
+
+Article Data Retrieval and Screening
+To maximize relevant article retrieval across academic database searches, the Retriever
+Agent conducts a search phrase expansion. This prevents omitting potentially relevant
+papers that express similar concepts using different terminology. For the current case study,
+fig. S4 and fig. S5 display the result of this expansion and how this process is carried out,
+respectively. A Retriever Agent LLM is employed to “expand” each search phrase into a
+morphological equivalent or variant on the premise of keyword units and themes. For the
+cases where users input custom search phrases, the LLM decomposes the phrases to
+reconstruct keyword units and themes and then proceeds in expansion.
+
+Page 8 of 34
+
+Once the expansion is completed a Retriever Agent LLM transforms each phrase into
+Boolean queries for academic database retrieval. To achieve high precision and recall, the
+LLM is instructed to break apart each search phrase into keyword units, and then reconstruct
+themes utilizing Boolean operators (e.g., AND, OR) as keyword unit connectors. Figure 4
+depicts the result of this transformation for the case study. See fig. S6 for details of how the
+transformation process is achieved through ICL prompting.
+
+Fig. 4. Transformation result of search phrases into Boolean queries for the case study.
+
+Unlike the previous studies (16) and (17), the Retriever Agent routes the Boolean queries
+to multiple academic database API (e.g., ScienceDirect, Web of Science, and Scopus) for
+article identifier retrieval, returning either the Digital Object Identifiers (DOIs) or titles for
+each article. For the current case study, the ten finalized Boolean queries returned 313
+articles identifiers (i.e., 313 academic paper article DOIs and titles) from the databases
+within a matter of minutes. By simultaneously routing each query to all three APIs,
+corresponding lists of relevant identifiers are returned.
+To broaden the literature search, without overlooking any potentially relevant papers that
+may not be retrieved using the above technique, an article reference and citation tracking or
+“snowballing” is employed. For the case study, the Semantic Scholar API is employed for
+snowballing, which returned an additional 1,314 papers in addition to the previously
+retrieved 313 articles, increasing the total article count to 1,627 papers across all API bins.
+Snowballed article identifiers are then appended to their respective source API bin.
+To rapidly filter articles that are most relevant to the user’s research, a frequency-based
+ranking stage is employed across the API bins. Based on a fixed threshold, frequently
+appearing articles are placed in a Final List, where less frequent articles are assigned to a
+Low Ranked bin. For the case study, 29 high frequency articles are identified and stored in
+the Final List bin. The remaining 1,598 low frequency articles are stored within the Low
+Ranked bin.
+Page 9 of 34
+
+To avoid prematurely excluding articles that appear less frequently across databases, but
+may still be significant to the user’s research, a semantic-based screening via SciBERT is
+conducted utilizing vector embeddings between abstracts and search phrases. In the case
+study, this method identified 53 additional relevant articles out of the 1,598 total low
+frequency articles, increasing the total count of the Final List from 29 to 82 article
+identifiers. To accomplish this, the Retriever Agent fetches the full text abstracts of the lowranked articles through two APIs, including the Elsevier's Abstract Retrieval API and the
+arXiv API. The former leads the DOI-based abstract retrieval, whereas the latter targets
+title-based abstract retrieval. Additionally, the Retriever Agent fetches the finalized search
+phrases from the Conversation Agent. Subsequently, abstracts and phrases are converted to
+vector representation and their cosine similarities are calculated, as illustrated in fig. S9.
+Abstracts passing a fixed semantic similarity threshold have their article identifier appended
+to the Final List.
+In constructing the Final List bin– representing the top relevant article (as article identifiers)
+for the user’s research focus– the Retriever Agent begins full text retrieval of each article
+through two APIs, including the Elsevier Full-Text Retrieval API and the arXiv API.
+Utilizing the Elsevier API provides comprehensive coverage of article DOIs, whereas the
+arXiv API provides access to emerging works (i.e., preprints), expanding the collection
+beyond the Elsevier database. For the current study, out of the 82 articles present on the
+Final List, approximately 28 full text papers were returned. The Elsevier API returns articles
+in plain text format and are stored in an Elsevier Full Text bin, while arXiv provides articles
+as PDFs and are stored in an arXiv PDF bin. See fig. S10 for the results and illustration of
+full text retrieval process, additionally illustrating the full text storage according to the API
+source format. The above strategy not only speeds up the retrieval and analysis of papers,
+but is also economical as it substantially reduces token traffic.
+Preprocessing and Index Configuration
+To ensure refined, uniform data across retrieved full texts, facilitating a standardized
+cleaning and indexing process, all arXiv returned PDF articles are subsequently converted
+to plain text format. A Python PDF-to-text extraction library is utilized to extract and store
+article plain texts within an arXiv Full Text bin. The Processor Agent inspects each article
+within the full text bins and removes any superfluous metadata (e.g., metadata, tags, etc.)
+leaving only the essential literature content. Once completed, the agent consolidates all
+cleaned article texts from both Full Text bins into a central Index Data bin, as illustrated in
+fig. S11.
+Similar to Coscientist (20), we employ a vector embedding-based retrieval to query
+information from the returned literature. However, to efficiently manage the search,
+retrieval, and synthesis of large volumes of scientific texts while still maintaining retrieval
+precision, we employ the data management framework, LlamaIndex. Through LlamaIndex,
+we are provided a means for seamless integration of multiple complex documents through
+its hierarchical composable graph index structure. The index structure enables both broad
+and granular RAG operations through dedicated query engines that recursively traverse
+from high-level document summaries to detailed content representations. This allows for
+efficient traversal of technical, domain-specific information and subsequent synthesis,
+whether for dropwise condensation or any other scientific engineering domain of interest.
+Moreover, combining ARIA's literature retrieval capabilities with the data management
+
+Page 10 of 34
+
+framework, we can create a flexible knowledge structure that adapts each user’s research
+beyond the single-domain constraints in (18-20).
+The information is then returned to the master query engine LLM to process, synthesize,
+and respond to queries based on the retrieved literature context.
+Information Synthesis and Research Generation
+To develop a precise research procedure that addresses the specific elements of the user's
+investigation, the Conversation Agent is re-engaged. User specifications of interest are
+retrieved through a user-agent dialogue sequence where a Conversation Agent LLM is
+employed to generate a list of key specifications that the researcher should pay attention to
+in the project of interest. For the current case study, Fig. 5 displays the generated
+specifications, ranging from characterization procedures to measurement methods. The user
+is also provided with the opportunity to input additional specifications of their choosing.
+
+Fig. 5. ARIA crafted specifications. Displays the user-selected specifications in blue.
+
+To craft research specifications, the Conversation Agent LLM leverages the previous
+crafted analysis, using the definitions of themes from the phrase crafting section, to identify
+and return the most relevant Method and System Theme specifications. See fig. S13 for a
+depiction of the process through ICL.
+The Suggester Agent is then engaged to begin the final stages for research procedure
+generation. The Suggester Agent begins by consolidating all user research focus inputs and
+Page 11 of 34
+
+selections into an organized blueprint, providing ARIA with a centralized source of user
+research information, including research focus (i.e., topic, objectives, aspects, and the
+selected specifications and parameters). To create this blueprint, a Python dictionary
+structure is utilized, populating research information headings as keys with their
+corresponding data as values.
+To autonomously initiate the vector embedding-based retrieval of information we utilize an
+input query, similar to Coscientist (20). However, to accommodate users across different
+scientific and engineering domains, the Suggester Agent dynamically generates a
+customized in-context learning prompt leveraging the current user’s research focus. This
+prompt is then used to execute RAG-based retrieval on the composable graph index while
+also providing the master query engine three main instructions on how to query the index:
+1. Utilize the consolidated blueprint as the contextual basis for search and retrieval.
+2. Identify areas within the index that have potential for novelty and innovation.
+3. Utilize the contextual basis and the relevant retrieval information to craft a research
+procedure incorporating the identified novel aspect.
+Figure. S14 provides an illustration of this process.
+The master query engine navigates the graph, searching and retrieving information for
+addressing the in-context learning instructions. Utilizing a built-in LLM (i.e., OpenAI GPT
+model: gpt-4), the master query engine synthesizes the information returned from the graph
+to return a research procedure, as displayed in Fig. 6 for the current case study. If the user
+is satisfied, the process concludes. If needed, the user can request a regeneration of the
+research procedure, with particular emphasis as well, e.g., further elaboration on the range
+of parameters/specifications relevant to the study, see fig. S15.
+
+Page 12 of 34
+
+

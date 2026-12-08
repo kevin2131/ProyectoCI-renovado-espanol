@@ -1,0 +1,5 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=LR; labelloc=t; label="Estados de revisión del capítulo (transiciones del modelo)"; node [shape=ellipse]; start [shape=point,label=""]; draft [label="DRAFT
+Borrador"]; ready [label="READY
+En revisión"]; changes [label="CHANGES_REQUESTED
+Con observaciones"]; approved [label="APPROVED
+Aprobado"]; start->draft [label="crear"]; draft->ready [label="enviar revisión vigente"]; changes->ready [label="reenviar nueva revisión"]; ready->changes [label="asesor solicita cambios"]; ready->approved [label="asesor aprueba"]; changes->draft [label="crear nueva revisión"]; approved->draft [label="reabrir con motivo"]; }

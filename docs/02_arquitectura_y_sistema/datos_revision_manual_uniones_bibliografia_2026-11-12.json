@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "reviewer_count": 1,
+  "reviewer_note": "Revisión manual directa de las siete entradas observadas como uniones en el PDF UDEP; la salida bruta original se conserva.",
+  "reviews": [
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0005",
+      "physical_page": 51,
+      "gold_ids": [
+        "udep_2025-005",
+        "udep_2025-006"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    },
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0008",
+      "physical_page": 51,
+      "gold_ids": [
+        "udep_2025-009",
+        "udep_2025-010"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    },
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0016",
+      "physical_page": 52,
+      "gold_ids": [
+        "udep_2025-018",
+        "udep_2025-019"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    },
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0020",
+      "physical_page": 52,
+      "gold_ids": [
+        "udep_2025-023",
+        "udep_2025-024"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    },
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0025",
+      "physical_page": 53,
+      "gold_ids": [
+        "udep_2025-029",
+        "udep_2025-030"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    },
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0028",
+      "physical_page": 53,
+      "gold_ids": [
+        "udep_2025-033",
+        "udep_2025-034"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    },
+    {
+      "document_id": "udep_2025",
+      "engine": "tesismcp-poppler-regex-pdfplumber-layout",
+      "engine_version": "1.2.0",
+      "predicted_reference_id": "ref-0034",
+      "physical_page": 54,
+      "gold_ids": [
+        "udep_2025-040",
+        "udep_2025-041"
+      ],
+      "judgment": "CONFIRMED_UNION",
+      "review_method": "Comparación manual de la entrada bruta con la lista gold y la página física indicada; ambos títulos completos aparecen en una única entrada.",
+      "sent_to_gold": false
+    }
+  ]
+}

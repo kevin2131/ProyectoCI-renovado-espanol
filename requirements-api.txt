@@ -1,0 +1,25 @@
+# API HTTP ligera. Mantener estas restricciones alineadas con requirements-backend.txt.
+Django>=5.2,<5.3
+django-ninja>=1.7,<2
+psycopg[binary]>=3.2,<4
+python-docx>=1.2,<2
+Pillow>=11,<14
+openpyxl>=3.1,<4
+gunicorn>=26.2,<27
+whitenoise>=6.12,<7
+django-storages[s3]>=1.14.6,<2
+pgvector>=0.5,<1
+fastembed==0.9.1
+huggingface-hub==1.33.0
+requests>=2.34,<3
+requests-oauthlib>=2.0,<3
+cryptography>=44,<47
+defusedxml>=0.7,<1
+django-fsm-2>=4.2,<5
+django-reversion>=6.4,<7
+django-unfold>=0.108,<1
+django-axes[ipware]>=9,<10
+pydantic>=2.12,<3
+jsonschema>=4.25,<5
+rapidfuzz>=3,<4
+pdfplumber>=0.11.10,<0.12

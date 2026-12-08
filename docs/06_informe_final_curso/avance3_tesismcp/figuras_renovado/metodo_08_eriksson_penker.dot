@@ -1,0 +1,13 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=LR; labelloc=t; label="Eriksson–Penker — proceso de acompañamiento de tesis"; subgraph cluster_business { label="Proceso de negocio"; style=rounded; color=black; p1 [shape=box,label="Definir proyecto
+y recorrido"]; p2 [shape=box,label="Construir avance
+con fuentes"]; p3 [shape=box,label="Revisar y decidir
+con asesor"]; p4 [shape=box,label="Consolidar versión
+para exportar"]; p1->p2->p3->p4; p3->p2 [label="cambios"]; } goal [shape=box,label="OBJETIVO
+Avances organizados
+y revisables"]; resource [shape=box,label="RECURSOS
+Tesista, asesor, web,
+documentos, agente opcional"]; rules [shape=box,label="REGLAS
+Permisos, trazabilidad,
+versión y revisión humana"]; object [shape=box,label="OBJETOS
+Proyecto, fuente, capítulo,
+versión, comentario"]; goal->p1 [style=dashed]; resource->p2 [style=dashed]; rules->p3 [style=dashed]; p2->object [style=dashed]; object->p3 [style=dashed]; }

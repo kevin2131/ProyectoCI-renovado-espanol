@@ -1,0 +1,25 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=TB; labelloc=t; label="Diagrama de tortuga — preparar y revisar un avance"; node [shape=box, width=3.0]; proceso [label="PROCESO
+Preparar, guardar y revisar
+un avance de tesis", penwidth=1.6]; entradas [label="ENTRADAS
+Proyecto y tarea
+Documentos y fuentes
+Borrador y observaciones"]; salidas [label="SALIDAS
+Versión identificable
+Comentarios y decisión
+Pendientes trazables"]; quien [label="QUIÉN
+Tesista titular
+Asesor asignado
+Apoyo invitado opcional"]; como [label="CÓMO
+Reglas y permisos
+Versionado y snapshots
+Revisión humana"]; recursos [label="CON QUÉ
+Plataforma web
+API, base de datos
+MCP/agente opcional"]; indicadores [label="CÓMO MEDIR
+Tiempo por tarea
+Errores y conflictos
+Observaciones atendidas
+(Métricas por definir)"]; control [label="CONTROLES
+Permisos por proyecto
+Procedencia y versión
+No aceptar IA automáticamente"]; entradas->proceso; proceso->salidas; quien->proceso; como->proceso; recursos->proceso; proceso->indicadores; control->proceso; }

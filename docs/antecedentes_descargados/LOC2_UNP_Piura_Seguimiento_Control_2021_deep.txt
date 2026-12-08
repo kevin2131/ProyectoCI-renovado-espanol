@@ -1,0 +1,533 @@
+UNIVERSIDAD NACIONAL DE PIURA
+FACULTAD DE INGENIERÍA INDUSTRIAL
+PROGRAMA DE ACTUALIZACIÓN PROFESIONAL DE INGENIERÍA INFORMÁTICA
+VERSION XXI - 2020
+
+TRABAJO DE INVESTIGACIÓN PRESENTADO PARA OPTAR EL
+TÍTULO PROFESIONAL DE INGENIERO INFORMÁTICO
+
+“APLICACIÓN WEB PARA EL SEGUIMIENTO Y CONTROL
+ACADEMICO DE LOS ESTUDIANTES DE LAS INSTITUCIONES
+EDUCATIVAS DEL DISTRITO DE CASTILLA - PIURA”
+
+Presentado por:
+Br. Sheyla Celene Requena Umbo
+Br. Osmar Renato Zapata Varillas
+Br. Arnaldo Eduardo Castro Hurtado
+
+LÍNEA DE INVESTIGACIÓN
+Informática Electrónica y Telecomunicaciones
+
+SUBLINEA DE INVESTIGACION
+Computación
+
+PIURA, PERÚ
+2021
+
+UNIVERSIDAD NACIONAL DE PIURA
+FACULTAD DE INGENIERÍA INDUSTRIAL
+ESCUELA PROFESIONAL DE INGENIERIA INFORMATICA
+
+“APLICACIÓN WEB PARA EL SEGUIMIENTO Y CONTROL
+ACADEMICO DE LOS ESTUDIANTES DE LAS INSTITUCIONES
+EDUCATIVAS DEL DISTRITO DE CASTILLA - PIURA”
+Presentado por:
+
+Mg. Luis Armando Saavedra Yarleque
+
+Br. Sheyla Celene Requena Umbo
+
+Asesor
+
+Tesista
+
+Br. Osmar Renato Zapata Varillas
+
+Br. Arnaldo Eduardo Castro Hurtado
+
+Tesista
+
+Tesista
+
+PIURA, PERÚ
+2021
+
+DECLARACIÓN JURADA DE ORIGINALIDAD DEL INFORME DE
+INVESTIGACIÓN
+Yo, ZAPATA VARILLAS OSMAR RENATO, identificada con DNI: 44327900,
+domiciliado en CALLE PARQUE #200 URB. SANTA ISABEL del distrito de PIURA,
+provincia
+
+de
+
+PIURA,
+
+renzap87@gmail.com,
+
+departamento
+
+de
+
+PIURA,
+
+celular:
+
+Bachiller de la Escuela Profesional
+
+962993661,
+de
+
+email:
+
+INGENIERÍA
+
+INFORMÁTICA, de la Facultad de INGENIERÍA INDUSTRIAL.
+
+DECLARO BAJO JURAMENTO: Que el informe de investigación que presento es
+original e inédita, no siendo copia parcial ni total de una tesis desarrollada, y/o realizada en
+el Perú o en el extranjero, en caso contrario de resultar falsa la información que
+proporciono, me sujeto a los alcances de lo establecido en el Art. N. 411, del código Penal
+concordante con el Art. 32° de la Ley n° 27444, y Ley del Procedimiento Administrativo
+General y las Normas Legales de Protección a los Derechos del Autor.
+En fe de lo cual firmo la presente.
+Piura, 13 de abril de 2021
+
+__________________________
+ZAPATA VARILLAS OSMAR RENATO
+DNI: 44327900
+
+Artículo 411.- El que, en un procedimiento administrativo, hace una falsa declaración en relación con hechos o
+circunstancias que le corresponde probar, violando la presunción de veracidad establecida por ley, será reprimido
+con pena privativa de libertad no menor de uno ni mayor de cuatro años.
+Art. 4. Inciso 4.12 del Reglamento del Registro Nacional de Trabajos de Investigación para optar grados
+académicos y títulos profesionales –RENATI Resolución de Consejo Directivo Nº 033-2016-SUNEDU/CD
+
+DECLARACIÓN JURADA DE ORIGINALIDAD DEL INFORME DE
+INVESTIGACIÓN
+Yo, REQUENA UMBO SHEYLA CELENE, identificada con DNI: 47251026,
+domiciliada en A.H. 04 DE OCTUBRE MZ G LOTE 14 del distrito de PIURA,
+provincia
+
+de
+
+PIURA,
+
+departamento
+
+de
+
+PIURA,
+
+celular
+
+930455494,
+
+email:
+
+shelenne.11.1@hotmail.com, Bachiller de la Escuela Profesional de INGENIERÍA
+INFORMÁTICA, de la Facultad de INGENIERÍA INDUSTRIAL.
+
+DECLARO BAJO JURAMENTO: Que el informe de investigación que presento es
+original e inédita, no siendo copia parcial ni total de una tesis desarrollada, y/o realizada en
+el Perú o en el extranjero, en caso contrario de resultar falsa la información que
+proporciono, me sujeto a los alcances de lo establecido en el Art. N. 411, del código Penal
+concordante con el Art. 32° de la Ley n° 27444, y Ley del Procedimiento Administrativo
+General y las Normas Legales de Protección a los Derechos del Autor.
+En fe de lo cual firmo la presente.
+Piura, 13 de abril de 2021
+
+__________________________________
+
+REQUENA UMBO SHEYLA CELENE
+DNI: 47251026
+
+Artículo 411.- El que, en un procedimiento administrativo, hace una falsa declaración en relación con hechos o
+circunstancias que le corresponde probar, violando la presunción de veracidad establecida por ley, será reprimido
+con pena privativa de libertad no menor de uno ni mayor de cuatro años.
+Art. 4. Inciso 4.12 del Reglamento del Registro Nacional de Trabajos de Investigación para optar grados
+académicos y títulos profesionales –RENATI Resolución de Consejo Directivo Nº 033-2016-SUNEDU/CD
+
+DECLARACIÓN JURADA DE ORIGINALIDAD DEL INFORME DE
+INVESTIGACIÓN
+Yo, CASTRO HURTADO ARNALDO EDUARDO, identificada con DNI: 46006273,
+domiciliado en JR. MIGUEL CHECA 142 SANTA ROSA del distrito de 26 DE
+OCTUBRE, provincia de PIURA, departamento de PIURA, celular 966116411, email:
+naldo.castro.h@gmail.com, Bachiller de la Escuela Profesional de INGENIERÍA
+INFORMÁTICA, de la Facultad de INGENIERÍA INDUSTRIAL.
+
+DECLARO BAJO JURAMENTO: Que el informe de investigación que presento es
+original e inédita, no siendo copia parcial ni total de una tesis desarrollada, y/o realizada en
+el Perú o en el extranjero, en caso contrario de resultar falsa la información que
+proporciono, me sujeto a los alcances de lo establecido en el Art. N. 411, del código Penal
+concordante con el Art. 32° de la Ley n° 27444, y Ley del Procedimiento Administrativo
+General y las Normas Legales de Protección a los Derechos del Autor.
+En fe de lo cual firmo la presente.
+Piura, 13 de abril de 2021
+
+_____________________________________
+CASTRO HURTADO ARNALDO EDUARDO
+DNI: 46006273
+
+Artículo 411.- El que, en un procedimiento administrativo, hace una falsa declaración en relación con hechos o
+circunstancias que le corresponde probar, violando la presunción de veracidad establecida por ley, será reprimido
+con pena privativa de libertad no menor de uno ni mayor de cuatro años.
+Art. 4. Inciso 4.12 del Reglamento del Registro Nacional de Trabajos de Investigación para optar grados
+académicos y títulos profesionales –RENATI Resolución de Consejo Directivo Nº 033-2016-SUNEDU/CD
+
+UNIVERSIDAD NACIONAL DE PIURA
+FACULTAD DE INGENIERIA INDUSTRIAL
+ESCUELA PROFESIONAL DE INGENIERIA INFORMATICA
+
+“APLICACIÓN WEB PARA EL SEGUIMIENTO Y CONTROL
+ACADEMICO DE LOS ESTUDIANTES DE LAS INSTITUCIONES
+EDUCATIVAS DEL DISTRITO DE CASTILLA - PIURA”
+
+PARA OPTAR EL TITULO PROFESIONAL DE INGENIERO INFORMATICO
+
+JURADO
+
+MSc. Héctor Wilmer Fiestas Bancayan
+
+Mg. Fernando Madrid Guevara
+
+Presidente
+
+Secretario
+
+Ing. Víctor Enrique Antón Antón
+Vocal
+
+PIURA, PERU
+2021
+
+DEDICATORIA
+
+En primer lugar a Dios, que nos ha dado la
+fortaleza para realizar este proyecto con
+toda la humildad de nuestro ser. Así mismo
+se lo dedicamos a nuestras familias quienes
+nos han apoyado en todo lo que ha estado a
+su alcance en este proceso y que nos ha
+impulsado a salir adelante en los momentos
+más difíciles.
+
+AGRADECIMIENTO
+
+Agradecemos a Dios por protegernos durante
+todo este recorrido y darnos la fortaleza para
+superar todas aquellas barreras y dificultades
+que se nos presentan en la vida.
+A nuestras madres que se sacrifican día a día y
+son un ejemplo a seguir, con lo cual nos han
+enseñado a no rendirnos ante nada y siempre
+seguir
+
+luchando de la mano de sus sabios
+
+consejos. A nuestros esposos(as) e hijos
+quienes son nuestro motivo para seguir
+adelante y lograr cumplir con todas aquellas
+metas que nos proponemos.
+
+INDICE
+Pág.
+Índice
+Índice de Tablas
+Índice de Figuras
+Resumen
+Abstract
+Introducción
+Capítulo I: ASPECTOS DE LA PROBLEMÁTICA
+1.1. Descripción de la Realidad Problemática.
+1.2. Justificación e Importancia de la Investigación.
+1.3. Objetivos.
+1.4. Delimitación de la Investigación.
+Capítulo II: MARCO TEORICO
+2.1. Antecedentes de la Investigación
+2.2. Bases Teóricas
+2.3. Glosario de Términos Básicos
+2.4. Marco Referencial
+2.5. Hipótesis
+Capítulo III: MARCO METODOLOGICO
+3.1. Enfoque y Diseño
+3.2. Sujetos de la Investigación
+3.3. Métodos y Procedimientos
+3.3.1. Arquitectura del Sistema
+3.3.2. Aplicación de la Metodología Ágil SCRUM
+3.3.2.1. Requerimientos funcionales y no funcionales
+3.3.2.2. Definición de Roles del Proyecto
+3.3.2.3. Historia de usuario
+3.3.2.4. Determinación de Prioridades y complejidades por
+requerimiento
+3.3.2.5. Análisis y Diseño
+3.3.2.5.1. Primer Sprint
+3.3.2.5.2. Segundo Sprint
+3.3.2.6. Evidencias sobre la implementación del software
+3.4. Técnicas e Instrumentos
+3.5. Aspectos Éticos
+Capítulo IV: RESULTADOS Y DISCUSION
+4.1. Resultados
+4.2. Discusión
+CONCLUSIONES Y RECOMENDACIONES
+REFERENCIAS BIBLIOGRAFICAS
+ANEXOS
+ANEXO 1: Matriz de Consistencia
+ANEXO 2: Asignación de complejidades a sub tareas por requerimiento en
+desarrollo
+ANEXO 3: Encuesta
+
+iv
+v
+vi
+vii
+viii
+1
+2
+2
+3
+4
+4
+5
+5
+6
+9
+10
+10
+11
+11
+11
+12
+12
+12
+12
+13
+13
+16
+17
+17
+20
+23
+32
+33
+34
+34
+36
+38
+40
+42
+42
+43
+47
+
+iv
+
+INDICE DE TABLAS
+Pág.
+Tabla 3.1: Requerimientos funcionales
+Tabla 3.2: Definición de roles
+Tabla 3.3: Historia de usuario – Creación de la base de datos.
+Tabla 3.4: Historia de usuario – Creación página cliente.
+Tabla 3.5: Historia de usuario – Creación página inicio.
+Tabla 3.6: Historia de usuario – Acceso al sistema.
+Tabla 3.7: Historia de usuario – Mantenimiento Usuario.
+Tabla 3.8: Historia de usuario – Mantenimiento Docentes.
+Tabla 3.9: Historia de usuario – Mantenimiento Grados.
+Tabla 3.10: Historia de usuario – Mantenimiento Cursos.
+Tabla 3.11: Historia de usuario – Mantenimiento Padres de Familia.
+Tabla 3.12: Historia de usuario – Mantenimiento Alumnos.
+Tabla 3.13: Historia de usuario – Mantenimiento Matricula.
+Tabla 3.14: Historia de usuario – Mantenimiento Horarios.
+Tabla 3.15: Historia de usuario – Mantenimiento Notas.
+Tabla 3.16: Historia de usuario – Mantenimiento Reuniones.
+Tabla 3.17: Historia de usuario – Mantenimiento Asistencias.
+Tabla 3.18: Requerimiento del Sistema para el primer Sprint.
+Tabla 3.19: Tareas del Primer Sprint
+Tabla 3.20: Requerimiento del Sistema para el segundo Sprint.
+Tabla 3.21: Tareas del Segundo Sprint
+
+Tabla 4.1: Nivel de funcionalidad del sistema mientras es usado por los
+profesores de los colegios.
+Tabla 4.2: Nivel de eficiencia del sistema mientras es usado por los profesores de
+los colegios.
+Tabla 4.3: Nivel de usabilidad del sistema mientras es usado por los profesores
+de los colegios.
+Tabla 4.4: Nivel de confiabilidad del sistema mientras es usado por los profesores
+de los colegios.
+
+12
+13
+13
+13
+13
+14
+14
+14
+14
+14
+15
+15
+15
+15
+15
+16
+16
+17
+18
+20
+21
+34
+34
+35
+36
+
+v
+
+INDICE DE FIGURAS
+Pág.
+Figura 1.1: Evolución del porcentaje de matrícula EBR (2018 – 2020), por tipo de
+gestión.
+Figura 3.1: Arquitectura del Sistema.
+Figura 3.2: Asignación de prioridades a los requerimientos.
+Figura 3.3: Burn Down Chart del Primer Sprint
+Figura 3.4: Burn Down Chart avance Segundo Sprint
+Figura 3.5: Diagrama de la base de datos del sistema
+Figura 3.6: Interfaz principal del sistema
+Figura 3.7: Interfaz principal del sistema
+Figura 3.8: Interfaz ingresar datos de profesor.
+Figura 3.9: Interfaz para ingresar datos del padre de familia
+Figura 3.10: Interfaz para ingresar datos del estudiante
+Figura 3.11: Interfaz para ingresar datos del año académico
+Figura 3.12: Interfaz para ingresar datos del año académico
+Figura 3.13: Interfaz para ingresar datos del nivel de estudio
+Figura 3.14: Interfaz para ingresar datos del grado de estudio
+Figura 3.15: Interfaz para ingresar datos del curso
+Figura 3.16: Interfaz para ingresar datos del horario
+Figura 3.17: Interfaz para asignar cursos a grados.
+Figura 3.18: Interfaz para asignar horarios a cursos.
+Figura 3.19: Interfaz para asignar profesor a curso.
+Figura 3.20: Interfaz para matricular a estudiante.
+Figura 3.21: Interfaz para asignar notas a estudiantes – Seleccionar curso.
+Figura 3.22: Interfaz para asignar notas a estudiantes.
+Figura 3.23: Interfaz para reportar notas de estudiantes.
+
+Figura 4.1.: Nivel de funcionalidad del sistema mientras es usado por los
+profesores de los colegios.
+Figura 4.2: Nivel de eficiencia del sistema mientras es usado por los
+profesores de los colegios.
+Figura 4.3: Nivel de usabilidad del sistema mientras es usado por los
+profesores de los colegios.
+Figura 4.4: Nivel de confiabilidad del sistema mientras es usado por los
+profesores de los colegios.
+
+2
+12
+16
+20
+22
+23
+24
+24
+25
+25
+26
+26
+27
+27
+28
+28
+29
+29
+30
+30
+31
+31
+32
+32
+34
+35
+35
+36
+
+vi
+
+RESUMEN
+El siguiente proyecto de investigación presenta el desarrollo de una aplicación web para el
+seguimiento y control académico de los estudiantes de la instituciones educativas del distrito de
+Castilla, permitiendo el seguimiento y control de las notas y asistencia de los estudiantes,
+permitiendo la automatización de las actividades de estos. La aplicación web presenta los
+siguientes módulos: El módulo de mantenimiento, en donde encontramos las opciones de registro
+de padres de familia, docentes, estudiantes, grados, cursos, horarios, niveles), el módulo de
+procesos, donde encontramos las opciones de asignación de cursos a grados, asignación de
+docentes a cursos, matrícula de alumnos, control de asistencia y el módulo de reportes donde se
+encuentran las opciones de reporte de asistencia, de notas de estudiantes y estudiantes
+matriculados, para lograr los objetivos del presente proyecto se propone formalizar las reglas del
+desarrollo de las actividades que se realizan en la parte académica, la definición de la arquitectura y
+la validación del sistema.
+En el primer capítulo se define la problemática de la investigación, donde se encuentra la
+descripción del problema, la justificación e importancia, los objetivos y la hipótesis.
+En los siguientes capítulos se identifican: los procesos del sistema, la definición de roles, las
+historias de usuarios, el diagrama de clases, el diseño de la interfaz de usuario, la arquitectura de la
+solución, las principales características de la construcción del sistema, para finalmente presentar las
+conclusiones del presente proyecto y las recomendaciones para proyectos futuros.
+La aplicación web se elaboró utilizando el Lenguaje de programación PHP, el Framework Laravel,
+el motor de base de datos MySQL. Este proyecto se construyó siguiendo el modelo Scrum.
+Palabras clave: Notas, Matricula, Asistencia, Scrum, Laravel, PHP, MySQL
+
+vii
+
+ABSTRACT
+The following research project presents the development of a web application for the monitoring
+and academic control of the students of the educational institutions of the district of Castilla,
+allowing the monitoring and control of the grades and attendance of the students, allowing the
+automation of the activities of these. The web application presents the following modules: The
+maintenance module, where we find the options for registering parents, teachers, students, grades,
+courses, schedules, levels), the process module, where we find the options for assigning courses to
+grades, assignment of teachers to courses, student enrollment, attendance control and the reporting
+module where the attendance reporting options, student grades and enrolled students are found, in
+order to achieve the objectives of this project, it is proposed to formalize the rules of the
+development of the activities carried out in the academic part, the definition of the architecture and
+the validation of the system.
+In the first chapter, the research problem is defined, where the description of the problem, the
+justification and importance, the objectives and the hypothesis are found.
+The following chapters identify: the system processes, the definition of roles, the user stories, the
+class diagram, the user interface design, the solution architecture, the main characteristics of the
+system construction, to finally present the conclusions of the present project and the
+recommendations for future projects.
+The computer system was developed using the PHP programming language, the Laravel
+Framework, the MySQL database engine. This project was built following the Scrum model.
+Keywords: Notes, Enrollment, Attendance, Scrum, Laravel, PHP, MySQL
+
+viii
+
+INTRODUCCIÓN
+Actualmente las diversas instituciones educativas (IEs) deben adaptarse a los cambios tecnológicos,
+los cuales permitirán el manejo y tratamiento de la información, debido a que esta se ha convertido
+en la parte importante y el resultado del tratamiento de esta, ayudará a realizar un mejor
+seguimiento y control de los estudiantes.
+Estos avances tecnológicos permiten cubrir muchas necesidades, las IEs del nivel primario del
+distrito de Castilla - Piura, no pueden quedar exentas a estas, las cuales le permitirán realizar sus
+procesos con mayor rapidez, agilidad, seguridad y facilidad de acceso, la presente investigación
+hace uso de los recursos con los que cuentan las IEs para realizar un aplicativo web que permita el
+seguimiento y control académico de los estudiantes, y ayudarlos a mejorar su rendimiento
+académico.
+En el día a día, las IEs tienen que adaptarse a las necesidades tecnológicas, por la necesidad de
+controlar los procesos y el manejo de información, ya que realizan muchas de sus actividades de
+manera manual; el resultado son procesos ineficientes y lentos, debido a que la información no se
+encuentra ordenada, ocasionando la pérdida de tiempo al realizar la búsqueda de esta.
+El diseño e implementación de nuevas tecnologías genera un costo, el cual muchas veces se
+encuentra fuera del alcance de las instituciones, en caso de que no se realice un análisis de manera
+adecuada estas resultan ineficientes y no operativas, la necesidad actual es que se realice una buena
+implementación de sistemas, adecuándose al desarrollo de los procesos.
+La aplicación permitirá realizar los procesos de seguimiento y control académico teniendo en
+cuenta la diversidad de información solicitada por los padres de familia. La aplicación web se
+realizó bajo un entorno libre, por lo que no habrá costos de licencias de software, su base de datos
+está basada en MySQL y el lenguaje de programación es Php.
+De toda esta situación es muy importante rescatar el desarrollo de cómo se llevan a cabo estos
+procesos, mencionando que el desenvolvimiento es similar, lo que permitirá obtener una estructura
+de datos única con la capacidad de poder almacenar y procesar toda información que se obtiene.
+Con todo esto se espera poder contribuir a mejorar la forma de cómo se realizan los procesos en las
+diversas IEs.
+
+1
+
+

@@ -1,0 +1,8 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=LR; labelloc=t; label="Modelo de influencia propuesto (hipótesis por validar)"; node [shape=box]; A [label="Recorrido metodológico
+configurable y versionado"]; B [label="Fuentes, pasajes
+y procedencia visibles"]; C [label="Editor con versiones
+y decisiones de revisión"]; D [label="Asistencia de IA
+con decisión humana"]; E [label="Trazabilidad y coordinación
+del trabajo" shape=box]; F [label="Menos retrabajo y mayor
+facilidad de revisión
+(no medido)" shape=box, peripheries=2]; A->E; B->E; C->E; D->E; E->F [style=dashed,label="efecto esperado"]; }

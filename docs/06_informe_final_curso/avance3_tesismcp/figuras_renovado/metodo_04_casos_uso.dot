@@ -1,0 +1,10 @@
+digraph G { graph [bgcolor="white", fontname="Arial", fontsize=12, color="black", fontcolor="black", pad="0.2"]; node [fontname="Arial", fontsize=10, color="black", fontcolor="black", fillcolor="white", style="filled", penwidth=1.2, margin="0.14,0.10"]; edge [fontname="Arial", fontsize=9, color="black", fontcolor="black", arrowsize=0.7, penwidth=1.0]; rankdir=LR; labelloc=t; label="Casos de uso de TesisMCP — alcance resumido"; node [shape=box]; subgraph cluster_actores { label="Actores"; style=rounded; tesista [label="Tesista"]; asesor [label="Asesor"]; apoyo [label="Apoyo invitado
+(opcional)"]; } subgraph cluster_sistema { label="Sistema TesisMCP"; style=rounded; proyecto [label="Gestionar proyecto
+y participantes"]; recorrido [label="Configurar y ejecutar
+recorrido metodológico"]; biblioteca [label="Buscar/importar fuentes
+y consultar documentos"]; editor [label="Editar y versionar
+capítulos"]; evidencia [label="Revisar evidencia
+y citas"]; revision [label="Comentar, solicitar cambios
+o aprobar versión"]; invitado [label="Entregar contribución
+limitada a tarea/fuentes"]; ai [label="Solicitar propuesta de IA
+y decidir incorporarla"]; } tesista->proyecto; tesista->recorrido; tesista->biblioteca; tesista->editor; tesista->evidencia; tesista->ai; asesor->revision; asesor->evidencia; apoyo->invitado; }

@@ -1,0 +1,324 @@
+UNIVERSIDAD NACIONAL DE PIURA
+FACULTAD DE INGENIERÍA INDUSTRIAL
+PROGRAMA DE ACTUALIZACIÓN PROFESIONAL DE INGENIERÍA INFORMÁTICA
+VERSION XXI - 2020
+
+TRABAJO DE INVESTIGACIÓN PRESENTADO PARA OPTAR EL
+TÍTULO PROFESIONAL DE INGENIERO INFORMÁTICO
+
+“APLICACIÓN WEB PARA EL SEGUIMIENTO Y CONTROL
+ACADEMICO DE LOS ESTUDIANTES DE LAS INSTITUCIONES
+EDUCATIVAS DEL DISTRITO DE CASTILLA - PIURA”
+
+Presentado por:
+Br. Sheyla Celene Requena Umbo
+Br. Osmar Renato Zapata Varillas
+Br. Arnaldo Eduardo Castro Hurtado
+
+LÍNEA DE INVESTIGACIÓN
+Informática Electrónica y Telecomunicaciones
+
+SUBLINEA DE INVESTIGACION
+Computación
+
+PIURA, PERÚ
+2021
+
+UNIVERSIDAD NACIONAL DE PIURA
+FACULTAD DE INGENIERÍA INDUSTRIAL
+ESCUELA PROFESIONAL DE INGENIERIA INFORMATICA
+
+“APLICACIÓN WEB PARA EL SEGUIMIENTO Y CONTROL
+ACADEMICO DE LOS ESTUDIANTES DE LAS INSTITUCIONES
+EDUCATIVAS DEL DISTRITO DE CASTILLA - PIURA”
+Presentado por:
+
+Mg. Luis Armando Saavedra Yarleque
+
+Br. Sheyla Celene Requena Umbo
+
+Asesor
+
+Tesista
+
+Br. Osmar Renato Zapata Varillas
+
+Br. Arnaldo Eduardo Castro Hurtado
+
+Tesista
+
+Tesista
+
+PIURA, PERÚ
+2021
+
+DECLARACIÓN JURADA DE ORIGINALIDAD DEL INFORME DE
+INVESTIGACIÓN
+Yo, ZAPATA VARILLAS OSMAR RENATO, identificada con DNI: 44327900,
+domiciliado en CALLE PARQUE #200 URB. SANTA ISABEL del distrito de PIURA,
+provincia
+
+de
+
+PIURA,
+
+renzap87@gmail.com,
+
+departamento
+
+de
+
+PIURA,
+
+celular:
+
+Bachiller de la Escuela Profesional
+
+962993661,
+de
+
+email:
+
+INGENIERÍA
+
+INFORMÁTICA, de la Facultad de INGENIERÍA INDUSTRIAL.
+
+DECLARO BAJO JURAMENTO: Que el informe de investigación que presento es
+original e inédita, no siendo copia parcial ni total de una tesis desarrollada, y/o realizada en
+el Perú o en el extranjero, en caso contrario de resultar falsa la información que
+proporciono, me sujeto a los alcances de lo establecido en el Art. N. 411, del código Penal
+concordante con el Art. 32° de la Ley n° 27444, y Ley del Procedimiento Administrativo
+General y las Normas Legales de Protección a los Derechos del Autor.
+En fe de lo cual firmo la presente.
+Piura, 13 de abril de 2021
+
+__________________________
+ZAPATA VARILLAS OSMAR RENATO
+DNI: 44327900
+
+Artículo 411.- El que, en un procedimiento administrativo, hace una falsa declaración en relación con hechos o
+circunstancias que le corresponde probar, violando la presunción de veracidad establecida por ley, será reprimido
+con pena privativa de libertad no menor de uno ni mayor de cuatro años.
+Art. 4. Inciso 4.12 del Reglamento del Registro Nacional de Trabajos de Investigación para optar grados
+académicos y títulos profesionales –RENATI Resolución de Consejo Directivo Nº 033-2016-SUNEDU/CD
+
+DECLARACIÓN JURADA DE ORIGINALIDAD DEL INFORME DE
+INVESTIGACIÓN
+Yo, REQUENA UMBO SHEYLA CELENE, identificada con DNI: 47251026,
+domiciliada en A.H. 04 DE OCTUBRE MZ G LOTE 14 del distrito de PIURA,
+provincia
+
+de
+
+PIURA,
+
+departamento
+
+de
+
+PIURA,
+
+celular
+
+930455494,
+
+email:
+
+shelenne.11.1@hotmail.com, Bachiller de la Escuela Profesional de INGENIERÍA
+INFORMÁTICA, de la Facultad de INGENIERÍA INDUSTRIAL.
+
+DECLARO BAJO JURAMENTO: Que el informe de investigación que presento es
+original e inédita, no siendo copia parcial ni total de una tesis desarrollada, y/o realizada en
+el Perú o en el extranjero, en caso contrario de resultar falsa la información que
+proporciono, me sujeto a los alcances de lo establecido en el Art. N. 411, del código Penal
+concordante con el Art. 32° de la Ley n° 27444, y Ley del Procedimiento Administrativo
+General y las Normas Legales de Protección a los Derechos del Autor.
+En fe de lo cual firmo la presente.
+Piura, 13 de abril de 2021
+
+__________________________________
+
+REQUENA UMBO SHEYLA CELENE
+DNI: 47251026
+
+Artículo 411.- El que, en un procedimiento administrativo, hace una falsa declaración en relación con hechos o
+circunstancias que le corresponde probar, violando la presunción de veracidad establecida por ley, será reprimido
+con pena privativa de libertad no menor de uno ni mayor de cuatro años.
+Art. 4. Inciso 4.12 del Reglamento del Registro Nacional de Trabajos de Investigación para optar grados
+académicos y títulos profesionales –RENATI Resolución de Consejo Directivo Nº 033-2016-SUNEDU/CD
+
+DECLARACIÓN JURADA DE ORIGINALIDAD DEL INFORME DE
+INVESTIGACIÓN
+Yo, CASTRO HURTADO ARNALDO EDUARDO, identificada con DNI: 46006273,
+domiciliado en JR. MIGUEL CHECA 142 SANTA ROSA del distrito de 26 DE
+OCTUBRE, provincia de PIURA, departamento de PIURA, celular 966116411, email:
+naldo.castro.h@gmail.com, Bachiller de la Escuela Profesional de INGENIERÍA
+INFORMÁTICA, de la Facultad de INGENIERÍA INDUSTRIAL.
+
+DECLARO BAJO JURAMENTO: Que el informe de investigación que presento es
+original e inédita, no siendo copia parcial ni total de una tesis desarrollada, y/o realizada en
+el Perú o en el extranjero, en caso contrario de resultar falsa la información que
+proporciono, me sujeto a los alcances de lo establecido en el Art. N. 411, del código Penal
+concordante con el Art. 32° de la Ley n° 27444, y Ley del Procedimiento Administrativo
+General y las Normas Legales de Protección a los Derechos del Autor.
+En fe de lo cual firmo la presente.
+Piura, 13 de abril de 2021
+
+_____________________________________
+CASTRO HURTADO ARNALDO EDUARDO
+DNI: 46006273
+
+Artículo 411.- El que, en un procedimiento administrativo, hace una falsa declaración en relación con hechos o
+circunstancias que le corresponde probar, violando la presunción de veracidad establecida por ley, será reprimido
+con pena privativa de libertad no menor de uno ni mayor de cuatro años.
+Art. 4. Inciso 4.12 del Reglamento del Registro Nacional de Trabajos de Investigación para optar grados
+académicos y títulos profesionales –RENATI Resolución de Consejo Directivo Nº 033-2016-SUNEDU/CD
+
+UNIVERSIDAD NACIONAL DE PIURA
+FACULTAD DE INGENIERIA INDUSTRIAL
+ESCUELA PROFESIONAL DE INGENIERIA INFORMATICA
+
+“APLICACIÓN WEB PARA EL SEGUIMIENTO Y CONTROL
+ACADEMICO DE LOS ESTUDIANTES DE LAS INSTITUCIONES
+EDUCATIVAS DEL DISTRITO DE CASTILLA - PIURA”
+
+PARA OPTAR EL TITULO PROFESIONAL DE INGENIERO INFORMATICO
+
+JURADO
+
+MSc. Héctor Wilmer Fiestas Bancayan
+
+Mg. Fernando Madrid Guevara
+
+Presidente
+
+Secretario
+
+Ing. Víctor Enrique Antón Antón
+Vocal
+
+PIURA, PERU
+2021
+
+DEDICATORIA
+
+En primer lugar a Dios, que nos ha dado la
+fortaleza para realizar este proyecto con
+toda la humildad de nuestro ser. Así mismo
+se lo dedicamos a nuestras familias quienes
+nos han apoyado en todo lo que ha estado a
+su alcance en este proceso y que nos ha
+impulsado a salir adelante en los momentos
+más difíciles.
+
+AGRADECIMIENTO
+
+Agradecemos a Dios por protegernos durante
+todo este recorrido y darnos la fortaleza para
+superar todas aquellas barreras y dificultades
+que se nos presentan en la vida.
+A nuestras madres que se sacrifican día a día y
+son un ejemplo a seguir, con lo cual nos han
+enseñado a no rendirnos ante nada y siempre
+seguir
+
+luchando de la mano de sus sabios
+
+consejos. A nuestros esposos(as) e hijos
+quienes son nuestro motivo para seguir
+adelante y lograr cumplir con todas aquellas
+metas que nos proponemos.
+
+INDICE
+Pág.
+Índice
+Índice de Tablas
+Índice de Figuras
+Resumen
+Abstract
+Introducción
+Capítulo I: ASPECTOS DE LA PROBLEMÁTICA
+1.1. Descripción de la Realidad Problemática.
+1.2. Justificación e Importancia de la Investigación.
+1.3. Objetivos.
+1.4. Delimitación de la Investigación.
+Capítulo II: MARCO TEORICO
+2.1. Antecedentes de la Investigación
+2.2. Bases Teóricas
+2.3. Glosario de Términos Básicos
+2.4. Marco Referencial
+2.5. Hipótesis
+Capítulo III: MARCO METODOLOGICO
+3.1. Enfoque y Diseño
+3.2. Sujetos de la Investigación
+3.3. Métodos y Procedimientos
+3.3.1. Arquitectura del Sistema
+3.3.2. Aplicación de la Metodología Ágil SCRUM
+3.3.2.1. Requerimientos funcionales y no funcionales
+3.3.2.2. Definición de Roles del Proyecto
+3.3.2.3. Historia de usuario
+3.3.2.4. Determinación de Prioridades y complejidades por
+requerimiento
+3.3.2.5. Análisis y Diseño
+3.3.2.5.1. Primer Sprint
+3.3.2.5.2. Segundo Sprint
+3.3.2.6. Evidencias sobre la implementación del software
+3.4. Técnicas e Instrumentos
+3.5. Aspectos Éticos
+Capítulo IV: RESULTADOS Y DISCUSION
+4.1. Resultados
+4.2. Discusión
+CONCLUSIONES Y RECOMENDACIONES
+REFERENCIAS BIBLIOGRAFICAS
+ANEXOS
+ANEXO 1: Matriz de Consistencia
+ANEXO 2: Asignación de complejidades a sub tareas por requerimiento en
+desarrollo
+ANEXO 3: Encuesta
+
+iv
+v
+vi
+vii
+viii
+1
+2
+2
+3
+4
+4
+5
+5
+6
+9
+10
+10
+11
+11
+11
+12
+12
+12
+12
+13
+13
+16
+17
+17
+20
+23
+32
+33
+34
+34
+36
+38
+40
+42
+42
+43
+47
+
+iv
+
+

@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph Personas
+    T[Tesista]
+    A[Asesor]
+    S[Persona de apoyo invitada]
+  end
+  subgraph Plataforma[Plataforma TesisMCP local]
+    W[Frontend web React y TypeScript]
+    API[Backend Django y API REST]
+    DB[(PostgreSQL y pgvector)]
+    DOC[Procesamiento documental y búsqueda]
+    REV[Versiones, snapshots y revisión]
+    DATA[Datos, tablas, figuras y exportación]
+    MCP[Servidor MCP]
+    BYOA[Adaptadores locales BYOA]
+  end
+  AG[Agente o CLI configurado por el usuario]
+  T --> W
+  A --> W
+  S --> W
+  W --> API
+  API --> DB
+  API --> DOC
+  API --> REV
+  API --> DATA
+  AG <--> BYOA
+  BYOA <--> MCP
+  MCP <--> API
+  W -->|solicita propuesta| API
+  API -->|estado y propuesta revisable| W

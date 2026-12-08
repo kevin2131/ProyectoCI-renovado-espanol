@@ -1,0 +1,44 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "repository": "Qdrant/paraphrase-multilingual-MiniLM-L12-v2-onnx-Q",
+  "revision": "faf4aa4225822f3bc6376869cb1164e8e3feedd0",
+  "dimensions": 384,
+  "fastembed_version": "0.9.1",
+  "files": [
+    {
+      "path": "config.json",
+      "size": 673,
+      "sha256": "c8ec081fdad2df991bf5abbf18418fec7a5cdaa421f60ffb060a30040b8c376f",
+      "hub_blob_id": "5b496dbbbe502a10e2d64525481c6f444d125403",
+      "hub_lfs_sha256": null
+    },
+    {
+      "path": "model_optimized.onnx",
+      "size": 235052644,
+      "sha256": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99",
+      "hub_blob_id": "0a7abaa98d206625d9b54ba3f837acb6c22ce8b0",
+      "hub_lfs_sha256": "634d0f66c29dc934c8fa72b8a4fe91dd4d420a22f1d82a241058d4316e659a99"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size": 964,
+      "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835",
+      "hub_blob_id": "b1879d702821e753ffe4245048eee415d54a9385",
+      "hub_lfs_sha256": null
+    },
+    {
+      "path": "tokenizer.json",
+      "size": 17083009,
+      "sha256": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00",
+      "hub_blob_id": "22623d38d9b8f6d777608968cb3530e963df53c8",
+      "hub_lfs_sha256": "fa685fc160bbdbab64058d4fc91b60e62d207e8dc60b9af5c002c5ab946ded00"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size": 1416,
+      "sha256": "0666eebf692422757e1dddf3c9fb1ded73ba3dc726c5828671fc89e45bf3609f",
+      "hub_blob_id": "6af3e8bba20e4425103afb1ae3dee3cacdbe7afb",
+      "hub_lfs_sha256": null
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["backend", "mcp_server", "core"]
+extend-exclude = ["backend/thesis/migrations", "graphify-out", "var"]
+
+[tool.ruff.lint]
+# Reglas de alta confianza para adoptar Ruff sin ocultar ni autofijar la deuda histórica.
+select = ["E9", "F821", "F823"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.coverage.run]
+branch = true
+source = ["config", "thesis", "mcp_server"]
+omit = ["*/migrations/*", "*/tests/*", "*/manage.py"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+precision = 1

@@ -1,0 +1,237 @@
+name: tesismcp-espanol
+
+services:
+  db:
+    container_name: tesismcp-local-pg-espanol
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: tesismcp_espanol
+      POSTGRES_USER: tesismcp
+      POSTGRES_PASSWORD: tesismcp_local
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - tesismcp_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tesismcp -d tesismcp_espanol"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.32.0
+    profiles: ["app"]
+    ports:
+      - "127.0.0.1:${TESISMCP_MAILPIT_SMTP_PORT:-1025}:1025"
+      - "127.0.0.1:${TESISMCP_MAILPIT_WEB_PORT:-8025}:8025"
+
+  grobid:
+    image: grobid/grobid:0.9.1-crf
+    profiles: ["grobid"]
+    environment:
+      JAVA_OPTS: "-Xms256m -Xmx1024m -XX:ActiveProcessorCount=2"
+    ports:
+      - "127.0.0.1:8071:8070"
+
+  web:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+      args:
+        TESISMCP_INCLUIR_MODELO_EN_IMAGEN: ${TESISMCP_INCLUIR_MODELO_EN_IMAGEN:-0}
+    command:
+      - sh
+      - -c
+      - |
+        if [ "$$DJANGO_DEBUG" = "1" ] && [ "$$TESISMCP_CREAR_USUARIO_DEMO" = "1" ]; then
+          python backend/manage.py preparar_usuario_demo || exit 1
+        fi
+        exec gunicorn --chdir backend config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --access-logfile -
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-}
+      TESISMCP_CREAR_USUARIO_DEMO: ${TESISMCP_CREAR_USUARIO_DEMO:-1}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-}
+      DJANGO_TRUST_PROXY_SSL: ${DJANGO_TRUST_PROXY_SSL:-0}
+      TESISMCP_URL_APLICACION: ${TESISMCP_URL_APLICACION:-}
+      TESISMCP_STORAGE_BACKEND: ${TESISMCP_STORAGE_BACKEND:-django.core.files.storage.FileSystemStorage}
+      TESISMCP_S3_BUCKET: ${TESISMCP_S3_BUCKET:-}
+      TESISMCP_S3_ENDPOINT_URL: ${TESISMCP_S3_ENDPOINT_URL:-}
+      TESISMCP_S3_PUBLIC_ENDPOINT_URL: ${TESISMCP_S3_PUBLIC_ENDPOINT_URL:-}
+      TESISMCP_S3_REGION_NAME: ${TESISMCP_S3_REGION_NAME:-us-east-1}
+      TESISMCP_S3_ACCESS_KEY: ${TESISMCP_S3_ACCESS_KEY:-}
+      TESISMCP_S3_SECRET_KEY: ${TESISMCP_S3_SECRET_KEY:-}
+      TESISMCP_S3_ADDRESSING_STYLE: ${TESISMCP_S3_ADDRESSING_STYLE:-path}
+      TESISMCP_S3_UPLOAD_URL_TTL_SECONDS: ${TESISMCP_S3_UPLOAD_URL_TTL_SECONDS:-600}
+      TESISMCP_UPLOAD_SESSION_TTL_SECONDS: ${TESISMCP_UPLOAD_SESSION_TTL_SECONDS:-86400}
+      TESISMCP_EMAIL_TIMEOUT: ${TESISMCP_EMAIL_TIMEOUT:-10}
+      TESISMCP_INTENTOS_LOGIN_MAXIMOS: ${TESISMCP_INTENTOS_LOGIN_MAXIMOS:-5}
+      TESISMCP_MINUTOS_BLOQUEO_LOGIN: ${TESISMCP_MINUTOS_BLOQUEO_LOGIN:-15}
+      TESISMCP_PROXIES_CONFIABLES: ${TESISMCP_PROXIES_CONFIABLES:-0}
+      TESISMCP_RECUPERACION_LIMITE_IP: ${TESISMCP_RECUPERACION_LIMITE_IP:-20}
+      TESISMCP_RECUPERACION_LIMITE_CORREO: ${TESISMCP_RECUPERACION_LIMITE_CORREO:-5}
+      TESISMCP_RECUPERACION_VENTANA_MINUTOS: ${TESISMCP_RECUPERACION_VENTANA_MINUTOS:-60}
+      TESISMCP_MAX_PDF_BYTES: ${TESISMCP_MAX_PDF_BYTES:-104857600}
+      TESISMCP_MAX_PDF_PAGES: ${TESISMCP_MAX_PDF_PAGES:-1000}
+      TESISMCP_PDF_TEXT_TIMEOUT_SECONDS: ${TESISMCP_PDF_TEXT_TIMEOUT_SECONDS:-180}
+      TESISMCP_OCR_LANGUAGES: ${TESISMCP_OCR_LANGUAGES:-spa+eng}
+      TESISMCP_OCR_TIMEOUT_SECONDS: ${TESISMCP_OCR_TIMEOUT_SECONDS:-1800}
+      TESISMCP_OCR_JOBS: ${TESISMCP_OCR_JOBS:-2}
+      TESISMCP_OCR_OPTIMIZE: ${TESISMCP_OCR_OPTIMIZE:-0}
+      TESISMCP_MAX_OCR_PAGES_PER_JOB: ${TESISMCP_MAX_OCR_PAGES_PER_JOB:-50}
+      TESISMCP_PDF_LAYOUT_ENABLED: ${TESISMCP_PDF_LAYOUT_ENABLED:-1}
+      TESISMCP_MAX_PDF_LAYOUT_PAGES_PER_JOB: ${TESISMCP_MAX_PDF_LAYOUT_PAGES_PER_JOB:-50}
+      TESISMCP_PDF_LAYOUT_THREADS: ${TESISMCP_PDF_LAYOUT_THREADS:-2}
+      TESISMCP_GROBID_URL: http://grobid:8070
+      TESISMCP_EMAIL_HOST: ${TESISMCP_EMAIL_HOST:-mailpit}
+      TESISMCP_EMAIL_PORT: ${TESISMCP_EMAIL_PORT:-1025}
+      TESISMCP_EMAIL_USE_TLS: ${TESISMCP_EMAIL_USE_TLS:-0}
+      TESISMCP_EMAIL_USE_SSL: ${TESISMCP_EMAIL_USE_SSL:-0}
+      TESISMCP_EMAIL_USER: ${TESISMCP_EMAIL_USER:-}
+      TESISMCP_EMAIL_PASSWORD: ${TESISMCP_EMAIL_PASSWORD:-}
+      TESISMCP_EMAIL_FROM: ${TESISMCP_EMAIL_FROM:-TesisMCP <no-responder@localhost>}
+      TESISMCP_MAILPIT_API_URL: http://mailpit:8025/api/v1
+      HF_HOME: /app/var/models/huggingface
+      HF_HUB_OFFLINE: "1"
+      TESISMCP_FASTEMBED_MODEL_PATH: ${TESISMCP_FASTEMBED_MODEL_PATH:-/app/var/models/fastembed/pinned}
+      ZOTERO_OAUTH_CLIENT_KEY: ${ZOTERO_OAUTH_CLIENT_KEY:-}
+      ZOTERO_OAUTH_CLIENT_SECRET: ${ZOTERO_OAUTH_CLIENT_SECRET:-}
+      ZOTERO_OAUTH_CALLBACK_URL: ${ZOTERO_OAUTH_CALLBACK_URL:-}
+      ZOTERO_CREDENTIAL_ENCRYPTION_KEY: ${ZOTERO_CREDENTIAL_ENCRYPTION_KEY:-}
+      DATABASE_URL: postgresql://tesismcp:tesismcp_local@db:5432/tesismcp_espanol
+    ports:
+      - "127.0.0.1:8001:8000"
+    volumes:
+      - tesismcp_media:/app/var/media
+      - tesismcp_models:/app/var/models
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  worker:
+    profiles: ["app"]
+    build:
+      context: .
+      args:
+        INSTALL_PDF_LAYOUT_ENGINE: ${TESISMCP_PDF_LAYOUT_ENABLED:-1}
+        TESISMCP_INCLUIR_MODELO_EN_IMAGEN: ${TESISMCP_INCLUIR_MODELO_EN_IMAGEN:-0}
+    command: ["python", "backend/manage.py", "run_document_worker"]
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      TESISMCP_URL_APLICACION: ${TESISMCP_URL_APLICACION:-}
+      TESISMCP_STORAGE_BACKEND: ${TESISMCP_STORAGE_BACKEND:-django.core.files.storage.FileSystemStorage}
+      TESISMCP_S3_BUCKET: ${TESISMCP_S3_BUCKET:-}
+      TESISMCP_S3_ENDPOINT_URL: ${TESISMCP_S3_ENDPOINT_URL:-}
+      TESISMCP_S3_PUBLIC_ENDPOINT_URL: ${TESISMCP_S3_PUBLIC_ENDPOINT_URL:-}
+      TESISMCP_S3_REGION_NAME: ${TESISMCP_S3_REGION_NAME:-us-east-1}
+      TESISMCP_S3_ACCESS_KEY: ${TESISMCP_S3_ACCESS_KEY:-}
+      TESISMCP_S3_SECRET_KEY: ${TESISMCP_S3_SECRET_KEY:-}
+      TESISMCP_S3_ADDRESSING_STYLE: ${TESISMCP_S3_ADDRESSING_STYLE:-path}
+      TESISMCP_S3_UPLOAD_URL_TTL_SECONDS: ${TESISMCP_S3_UPLOAD_URL_TTL_SECONDS:-600}
+      TESISMCP_UPLOAD_SESSION_TTL_SECONDS: ${TESISMCP_UPLOAD_SESSION_TTL_SECONDS:-86400}
+      TESISMCP_EMAIL_HOST: ${TESISMCP_EMAIL_HOST:-mailpit}
+      TESISMCP_EMAIL_PORT: ${TESISMCP_EMAIL_PORT:-1025}
+      TESISMCP_EMAIL_USE_TLS: ${TESISMCP_EMAIL_USE_TLS:-0}
+      TESISMCP_EMAIL_USE_SSL: ${TESISMCP_EMAIL_USE_SSL:-0}
+      TESISMCP_EMAIL_FROM: ${TESISMCP_EMAIL_FROM:-TesisMCP <no-responder@localhost>}
+      TESISMCP_EMAIL_TIMEOUT: ${TESISMCP_EMAIL_TIMEOUT:-10}
+      DATABASE_URL: postgresql://tesismcp:tesismcp_local@db:5432/tesismcp_espanol
+      TESISMCP_MAX_PDF_BYTES: ${TESISMCP_MAX_PDF_BYTES:-104857600}
+      TESISMCP_MAX_PDF_PAGES: ${TESISMCP_MAX_PDF_PAGES:-1000}
+      TESISMCP_PDF_TEXT_TIMEOUT_SECONDS: ${TESISMCP_PDF_TEXT_TIMEOUT_SECONDS:-180}
+      TESISMCP_OCR_LANGUAGES: ${TESISMCP_OCR_LANGUAGES:-spa+eng}
+      TESISMCP_OCR_TIMEOUT_SECONDS: ${TESISMCP_OCR_TIMEOUT_SECONDS:-1800}
+      TESISMCP_OCR_JOBS: ${TESISMCP_OCR_JOBS:-2}
+      TESISMCP_OCR_OPTIMIZE: ${TESISMCP_OCR_OPTIMIZE:-0}
+      TESISMCP_MAX_OCR_PAGES_PER_JOB: ${TESISMCP_MAX_OCR_PAGES_PER_JOB:-50}
+      TESISMCP_PDF_LAYOUT_ENABLED: ${TESISMCP_PDF_LAYOUT_ENABLED:-1}
+      TESISMCP_MAX_PDF_LAYOUT_PAGES_PER_JOB: ${TESISMCP_MAX_PDF_LAYOUT_PAGES_PER_JOB:-50}
+      TESISMCP_PDF_LAYOUT_THREADS: ${TESISMCP_PDF_LAYOUT_THREADS:-2}
+      HF_HOME: /app/var/models/huggingface
+      HF_HUB_OFFLINE: "1"
+      TESISMCP_FASTEMBED_MODEL_PATH: ${TESISMCP_FASTEMBED_MODEL_PATH:-/app/var/models/fastembed/pinned}
+      TESISMCP_GROBID_URL: http://grobid:8070
+    volumes:
+      - tesismcp_media:/app/var/media
+      - tesismcp_models:/app/var/models
+    depends_on:
+      db:
+        condition: service_healthy
+
+  embedding_model_prepare:
+    profiles: ["model-prepare"]
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+      args:
+        TESISMCP_INCLUIR_MODELO_EN_IMAGEN: "0"
+    command: ["python", "scripts/preparar_modelo_embeddings.py", "--output-dir", "/app/var/models/fastembed/pinned"]
+    environment:
+      HF_HOME: /tmp/tesismcp-huggingface
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    volumes:
+      - tesismcp_models:/app/var/models
+
+  email_worker:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    command: ["python", "backend/manage.py", "run_email_outbox"]
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      TESISMCP_URL_APLICACION: ${TESISMCP_URL_APLICACION:-}
+      TESISMCP_EMAIL_HOST: ${TESISMCP_EMAIL_HOST:-mailpit}
+      TESISMCP_EMAIL_PORT: ${TESISMCP_EMAIL_PORT:-1025}
+      TESISMCP_EMAIL_USE_TLS: ${TESISMCP_EMAIL_USE_TLS:-0}
+      TESISMCP_EMAIL_USE_SSL: ${TESISMCP_EMAIL_USE_SSL:-0}
+      TESISMCP_EMAIL_USER: ${TESISMCP_EMAIL_USER:-}
+      TESISMCP_EMAIL_PASSWORD: ${TESISMCP_EMAIL_PASSWORD:-}
+      TESISMCP_EMAIL_FROM: ${TESISMCP_EMAIL_FROM:-TesisMCP <no-responder@localhost>}
+      TESISMCP_EMAIL_TIMEOUT: ${TESISMCP_EMAIL_TIMEOUT:-10}
+      DATABASE_URL: postgresql://tesismcp:tesismcp_local@db:5432/tesismcp_espanol
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  ai_worker:
+    profiles: ["app"]
+    build: .
+    command:
+      - python
+      - backend/manage.py
+      - run_ai_worker
+      - --concurrency
+      - ${TESISMCP_AI_WORKER_CONCURRENCY:-1}
+    environment:
+      DJANGO_DEBUG: ${DJANGO_DEBUG:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-}
+      TESISMCP_URL_APLICACION: ${TESISMCP_URL_APLICACION:-}
+      TESISMCP_EMAIL_HOST: ${TESISMCP_EMAIL_HOST:-mailpit}
+      TESISMCP_EMAIL_PORT: ${TESISMCP_EMAIL_PORT:-1025}
+      TESISMCP_EMAIL_USE_TLS: ${TESISMCP_EMAIL_USE_TLS:-0}
+      TESISMCP_EMAIL_USE_SSL: ${TESISMCP_EMAIL_USE_SSL:-0}
+      TESISMCP_EMAIL_FROM: ${TESISMCP_EMAIL_FROM:-TesisMCP <no-responder@localhost>}
+      TESISMCP_EMAIL_TIMEOUT: ${TESISMCP_EMAIL_TIMEOUT:-10}
+      DATABASE_URL: postgresql://tesismcp:tesismcp_local@db:5432/tesismcp_espanol
+      # B5.1 server-side opcional: en modo asíncrono, proveedor y secreto solo en este worker.
+      TESISMCP_LLM_PROVIDER: ${TESISMCP_LLM_PROVIDER:-DISABLED}
+      TESISMCP_GEMINI_MODEL: ${TESISMCP_GEMINI_MODEL:-gemini-3.8-flash}
+      TESISMCP_AI_WORKER_MAX_CONCURRENCY: ${TESISMCP_AI_WORKER_MAX_CONCURRENCY:-4}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  tesismcp_postgres:
+  tesismcp_media:
+  tesismcp_models:

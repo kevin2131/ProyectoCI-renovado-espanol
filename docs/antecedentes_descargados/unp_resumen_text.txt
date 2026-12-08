@@ -1,0 +1,251 @@
+DEDICATORIA
+
+En primer lugar a Dios, que nos ha dado la
+fortaleza para realizar este proyecto con
+toda la humildad de nuestro ser. Así mismo
+se lo dedicamos a nuestras familias quienes
+nos han apoyado en todo lo que ha estado a
+su alcance en este proceso y que nos ha
+impulsado a salir adelante en los momentos
+más difíciles.
+
+AGRADECIMIENTO
+
+Agradecemos a Dios por protegernos durante
+todo este recorrido y darnos la fortaleza para
+superar todas aquellas barreras y dificultades
+que se nos presentan en la vida.
+A nuestras madres que se sacrifican día a día y
+son un ejemplo a seguir, con lo cual nos han
+enseñado a no rendirnos ante nada y siempre
+seguir
+
+luchando de la mano de sus sabios
+
+consejos. A nuestros esposos(as) e hijos
+quienes son nuestro motivo para seguir
+adelante y lograr cumplir con todas aquellas
+metas que nos proponemos.
+
+INDICE
+Pág.
+Índice
+Índice de Tablas
+Índice de Figuras
+Resumen
+Abstract
+Introducción
+Capítulo I: ASPECTOS DE LA PROBLEMÁTICA
+1.1. Descripción de la Realidad Problemática.
+1.2. Justificación e Importancia de la Investigación.
+1.3. Objetivos.
+1.4. Delimitación de la Investigación.
+Capítulo II: MARCO TEORICO
+2.1. Antecedentes de la Investigación
+2.2. Bases Teóricas
+2.3. Glosario de Términos Básicos
+2.4. Marco Referencial
+2.5. Hipótesis
+Capítulo III: MARCO METODOLOGICO
+3.1. Enfoque y Diseño
+3.2. Sujetos de la Investigación
+3.3. Métodos y Procedimientos
+3.3.1. Arquitectura del Sistema
+3.3.2. Aplicación de la Metodología Ágil SCRUM
+3.3.2.1. Requerimientos funcionales y no funcionales
+3.3.2.2. Definición de Roles del Proyecto
+3.3.2.3. Historia de usuario
+3.3.2.4. Determinación de Prioridades y complejidades por
+requerimiento
+3.3.2.5. Análisis y Diseño
+3.3.2.5.1. Primer Sprint
+3.3.2.5.2. Segundo Sprint
+3.3.2.6. Evidencias sobre la implementación del software
+3.4. Técnicas e Instrumentos
+3.5. Aspectos Éticos
+Capítulo IV: RESULTADOS Y DISCUSION
+4.1. Resultados
+4.2. Discusión
+CONCLUSIONES Y RECOMENDACIONES
+REFERENCIAS BIBLIOGRAFICAS
+ANEXOS
+ANEXO 1: Matriz de Consistencia
+ANEXO 2: Asignación de complejidades a sub tareas por requerimiento en
+desarrollo
+ANEXO 3: Encuesta
+
+iv
+v
+vi
+vii
+viii
+1
+2
+2
+3
+4
+4
+5
+5
+6
+9
+10
+10
+11
+11
+11
+12
+12
+12
+12
+13
+13
+16
+17
+17
+20
+23
+32
+33
+34
+34
+36
+38
+40
+42
+42
+43
+47
+
+iv
+
+INDICE DE TABLAS
+Pág.
+Tabla 3.1: Requerimientos funcionales
+Tabla 3.2: Definición de roles
+Tabla 3.3: Historia de usuario – Creación de la base de datos.
+Tabla 3.4: Historia de usuario – Creación página cliente.
+Tabla 3.5: Historia de usuario – Creación página inicio.
+Tabla 3.6: Historia de usuario – Acceso al sistema.
+Tabla 3.7: Historia de usuario – Mantenimiento Usuario.
+Tabla 3.8: Historia de usuario – Mantenimiento Docentes.
+Tabla 3.9: Historia de usuario – Mantenimiento Grados.
+Tabla 3.10: Historia de usuario – Mantenimiento Cursos.
+Tabla 3.11: Historia de usuario – Mantenimiento Padres de Familia.
+Tabla 3.12: Historia de usuario – Mantenimiento Alumnos.
+Tabla 3.13: Historia de usuario – Mantenimiento Matricula.
+Tabla 3.14: Historia de usuario – Mantenimiento Horarios.
+Tabla 3.15: Historia de usuario – Mantenimiento Notas.
+Tabla 3.16: Historia de usuario – Mantenimiento Reuniones.
+Tabla 3.17: Historia de usuario – Mantenimiento Asistencias.
+Tabla 3.18: Requerimiento del Sistema para el primer Sprint.
+Tabla 3.19: Tareas del Primer Sprint
+Tabla 3.20: Requerimiento del Sistema para el segundo Sprint.
+Tabla 3.21: Tareas del Segundo Sprint
+
+Tabla 4.1: Nivel de funcionalidad del sistema mientras es usado por los
+profesores de los colegios.
+Tabla 4.2: Nivel de eficiencia del sistema mientras es usado por los profesores de
+los colegios.
+Tabla 4.3: Nivel de usabilidad del sistema mientras es usado por los profesores
+de los colegios.
+Tabla 4.4: Nivel de confiabilidad del sistema mientras es usado por los profesores
+de los colegios.
+
+12
+13
+13
+13
+13
+14
+14
+14
+14
+14
+15
+15
+15
+15
+15
+16
+16
+17
+18
+20
+21
+34
+34
+35
+36
+
+v
+
+INDICE DE FIGURAS
+Pág.
+Figura 1.1: Evolución del porcentaje de matrícula EBR (2018 – 2020), por tipo de
+gestión.
+Figura 3.1: Arquitectura del Sistema.
+Figura 3.2: Asignación de prioridades a los requerimientos.
+Figura 3.3: Burn Down Chart del Primer Sprint
+Figura 3.4: Burn Down Chart avance Segundo Sprint
+Figura 3.5: Diagrama de la base de datos del sistema
+Figura 3.6: Interfaz principal del sistema
+Figura 3.7: Interfaz principal del sistema
+Figura 3.8: Interfaz ingresar datos de profesor.
+Figura 3.9: Interfaz para ingresar datos del padre de familia
+Figura 3.10: Interfaz para ingresar datos del estudiante
+Figura 3.11: Interfaz para ingresar datos del año académico
+Figura 3.12: Interfaz para ingresar datos del año académico
+Figura 3.13: Interfaz para ingresar datos del nivel de estudio
+Figura 3.14: Interfaz para ingresar datos del grado de estudio
+Figura 3.15: Interfaz para ingresar datos del curso
+Figura 3.16: Interfaz para ingresar datos del horario
+Figura 3.17: Interfaz para asignar cursos a grados.
+Figura 3.18: Interfaz para asignar horarios a cursos.
+Figura 3.19: Interfaz para asignar profesor a curso.
+Figura 3.20: Interfaz para matricular a estudiante.
+Figura 3.21: Interfaz para asignar notas a estudiantes – Seleccionar curso.
+Figura 3.22: Interfaz para asignar notas a estudiantes.
+Figura 3.23: Interfaz para reportar notas de estudiantes.
+
+Figura 4.1.: Nivel de funcionalidad del sistema mientras es usado por los
+profesores de los colegios.
+Figura 4.2: Nivel de eficiencia del sistema mientras es usado por los
+profesores de los colegios.
+Figura 4.3: Nivel de usabilidad del sistema mientras es usado por los
+profesores de los colegios.
+Figura 4.4: Nivel de confiabilidad del sistema mientras es usado por los
+profesores de los colegios.
+
+2
+12
+16
+20
+22
+23
+24
+24
+25
+25
+26
+26
+27
+27
+28
+28
+29
+29
+30
+30
+31
+31
+32
+32
+34
+35
+35
+36
+
+vi
+
+
